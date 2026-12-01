@@ -188,7 +188,6 @@ details.q[open] summary::before{transform:rotate(90deg)}
   <a href="#scrolls">Scroll screens and the resource pack</a>
   <h4>Reference</h4>
   <a href="#commands">Player commands</a>
-  <a href="#admin">Staff commands</a>
   <a href="#spoilers">About spoilers</a>
 </nav>
 
@@ -616,7 +615,7 @@ details.q[open] summary::before{transform:rotate(90deg)}
 <article id="commands" data-title="Player commands">
   <h1>Player commands</h1>
   <p class="lede-from">From Afterlife Story Wiki · every story command a player can use</p>
-  <p>Labels: <span class="cmdlabel cl-player">Player</span> anyone can use it · <span class="cmdlabel cl-mech">Button</span> a clickable button on a scroll, not a typed command · <span class="cmdlabel cl-staff">Staff</span> operators only.</p>
+  <p>Labels: <span class="cmdlabel cl-player">Player</span> anyone can use it · <span class="cmdlabel cl-mech">Button</span> a clickable button on a scroll, not a typed command.</p>
   <h2>Story journal</h2>
   <div class="tw"><table>
     <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
@@ -652,54 +651,6 @@ details.q[open] summary::before{transform:rotate(90deg)}
     <tr><td>Right-click a lectern, bell or lever</td><td>Some quests ask you to use a block at a place. The objective tells you which.</td></tr>
   </table></div>
   <p class="seealso">Permission: <code>afterlifequests.use</code>, which every player has by default.</p>
-</article>
-
-<!-- ============================================================ ADMIN -->
-<article id="admin" data-title="Staff commands">
-  <h1>Staff commands</h1>
-  <p class="lede-from">From Afterlife Story Wiki · for server staff only</p>
-  <div class="note warn"><b>Staff only</b>These need <code>afterlifequests.admin</code> (operators by default). Players can't use them. <code>/aq</code> is short for <code>/afterlifequests</code>.</div>
-  <h2>Players and quests</h2>
-  <div class="tw"><table>
-    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
-    <tr><td><code>/aq start|complete|abandon|skipstage &lt;player&gt; &lt;quest&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Start, finish, drop or skip a step of a player's quest</td></tr>
-    <tr><td><code>/aq stage &lt;player&gt; &lt;quest&gt; &lt;n&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Jump a player to a quest step</td></tr>
-    <tr><td><code>/aq reset &lt;player&gt; [quest]</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Reset a player's story, or one quest</td></tr>
-    <tr><td><code>/aq info &lt;player&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>A player's story progress</td></tr>
-    <tr><td><code>/aq quests</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>List every quest and its id</td></tr>
-    <tr><td><code>/aq trigger &lt;player&gt; &lt;key&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Fire a quest trigger for a player</td></tr>
-    <tr><td><code>/aq reload</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Reload quests, places, NPCs and settings</td></tr>
-  </table></div>
-  <h2>Places</h2>
-  <div class="tw"><table>
-    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
-    <tr><td><code>/aq poi list</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Every place and where it is</td></tr>
-    <tr><td><code>/aq poi buildhere &lt;id&gt; [force]</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Build a place where you stand</td></tr>
-    <tr><td><code>/aq poi buildall</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Build every place not built yet</td></tr>
-    <tr><td><code>/aq poi reset &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Rebuild a place now</td></tr>
-    <tr><td><code>/aq poi undo &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Remove a place and put the original land back</td></tr>
-    <tr><td><code>/aq poi movehere &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Move a place to where you stand</td></tr>
-    <tr><td><code>/aq poi tp &lt;id&gt; [player]</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Teleport to a place</td></tr>
-    <tr><td><code>/aq poi claim &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Remake a place's land claim</td></tr>
-  </table></div>
-  <h2>NPCs</h2>
-  <div class="tw"><table>
-    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
-    <tr><td><code>/aq npc placeall</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Place every NPC that has no spot yet</td></tr>
-    <tr><td><code>/aq npc movehere &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Move an NPC to where you stand</td></tr>
-    <tr><td><code>/aq npc replace &lt;poi&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Re-place one place's NPCs from scratch</td></tr>
-    <tr><td><code>/aq npc face &lt;poi&gt; out|in</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Turn a place's NPCs to face out or in</td></tr>
-  </table></div>
-  <h2>Fights</h2>
-  <div class="tw"><table>
-    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
-    <tr><td><code>/aq encounter list</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Fights running now</td></tr>
-    <tr><td><code>/aq encounter audit</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Every fight in the story and what it spawns where</td></tr>
-    <tr><td><code>/aq encounter spawn &lt;player&gt; &lt;quest&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Start a player's current fight right away</td></tr>
-    <tr><td><code>/aq encounter clear [quest]</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>End fights and remove their monsters</td></tr>
-    <tr><td><code>/aq encounter spot|setspot|clearspot &lt;poi&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>See or set where a place's boss rises</td></tr>
-  </table></div>
-  <p class="seealso">Other staff permissions: <code>afterlifequests.bypass</code> lets someone build freely inside protected places.</p>
 </article>
 
 <!-- ============================================================ SPOILERS -->
