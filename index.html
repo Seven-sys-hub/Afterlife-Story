@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Spoiler-free player wiki for the Afterlife SMP story mode: commands, mechanics and all 237 quests.">
+<style>body{margin:0}</style>
+<title>Afterlife Story Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: encyclopedia shell — sticky search header, contents rail on the left, one article at a time with infoboxes on the right */
+:root{
+  --bg:#f7f8fa; --paper:#ffffff; --ink:#1b2230; --muted:#5b6577; --line:#d9dee7; --soft:#eef1f6;
+  --accent:#b8650f; --link:#1f5fae; --linkv:#5a3fa3; --code:#f1f3f7; --good:#2f7d4f; --warn:#a1560a; --bad:#b3261e;
+  --display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f131a; --paper:#151a23; --ink:#e3e7ee; --muted:#9aa4b5; --line:#2a3240; --soft:#1c2230;
+  --accent:#e39a45; --link:#7fb0ef; --linkv:#b39ae8; --code:#1d2431; --good:#6fc394; --warn:#e8a25a; --bad:#f08b83; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f131a; --paper:#151a23; --ink:#e3e7ee; --muted:#9aa4b5; --line:#2a3240; --soft:#1c2230;
+  --accent:#e39a45; --link:#7fb0ef; --linkv:#b39ae8; --code:#1d2431; --good:#6fc394; --warn:#e8a25a; --bad:#f08b83; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px}
+.topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;color:var(--ink)}
+.brand b{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:.01em}
+.brand small{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--paper);border:1px solid var(--line);border-radius:6px;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:60vh;overflow:auto;z-index:6}
+.results a{display:block;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--ink)}
+.results a:last-child{border-bottom:0}
+.results a:hover,.results a.sel{background:var(--soft);text-decoration:none}
+.results .rt{font-weight:600;color:var(--link)}
+.results .rs{font-size:13px;color:var(--muted);display:block}
+.results mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:2px}
+.menubtn{display:none;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+.shell{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+nav.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px;padding-right:4px}
+nav.side h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px;font-weight:600}
+nav.side h4:first-child{margin-top:0}
+nav.side a{display:block;padding:3px 8px;border-radius:4px;color:var(--ink)}
+nav.side a.on{background:var(--soft);color:var(--accent);font-weight:600}
+main{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:28px 32px 40px}
+article{display:none}
+article.on{display:block}
+article h1{font-family:var(--display);font-weight:600;font-size:32px;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+.lede-from{color:var(--muted);font-size:13px;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+article h2{font-family:var(--display);font-weight:600;font-size:23px;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line);text-wrap:balance}
+article h3{font-size:16px;font-weight:600;margin:20px 0 6px}
+article p,article li{max-width:72ch}
+article ul,article ol{padding-left:22px}
+article li{margin:3px 0}
+code,kbd{font-family:var(--mono);font-size:13px;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.cmd{white-space:normal}
+.tw{overflow-x:auto;margin:12px 0;max-width:100%}
+table{border-collapse:collapse;font-size:14px;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.infobox{float:right;width:290px;margin:0 0 16px 20px;border:1px solid var(--line);background:var(--soft);border-radius:6px;font-size:13.5px}
+.infobox .ih{font-family:var(--display);font-weight:600;font-size:17px;text-align:center;padding:8px 10px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--accent) 14%,var(--soft))}
+.infobox dl{margin:0;padding:6px 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.infobox dt{color:var(--muted);font-weight:500}
+.infobox dd{margin:0;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;max-width:72ch}
+.note.warn{border-left-color:var(--bad)}
+.note b:first-child{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.portal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:16px 0}
+.portal a{display:block;border:1px solid var(--line);border-radius:6px;padding:12px 14px;color:var(--ink);background:var(--bg)}
+.portal a:hover{border-color:var(--accent);text-decoration:none}
+.portal a b{display:block;font-family:var(--display);font-size:17px;color:var(--link);margin-bottom:2px}
+.portal a span{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.r-common{color:var(--muted)} .r-uncommon{color:var(--good)} .r-rare{color:var(--link)} .r-epic{color:var(--linkv)} .r-legendary{color:var(--accent)}
+.faq dt{font-weight:600;margin-top:14px}
+.faq dd{margin:4px 0 0 0;max-width:72ch}
+.seealso{margin-top:28px;font-size:14px;color:var(--muted)}
+.foot{color:var(--muted);font-size:12.5px;margin-top:36px;border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav.side{display:none;position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px}
+  nav.side.open{display:block}
+  .menubtn{display:inline-block}
+  main{padding:20px 16px 30px}
+  .infobox{float:none;width:100%;margin:0 0 16px}
+  article h1{font-size:27px}
+}
+@media (prefers-reduced-motion:no-preference){.results a,nav.side a{transition:background .12s}}
+
+/* Quest list */
+.ql-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 10px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+.ql-controls label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.ql-controls input[type=search],.ql-controls select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);min-width:0;width:100%}
+.ql-controls .wide{grid-column:1/-1}
+.ql-checks{display:flex;flex-wrap:wrap;gap:6px 16px;grid-column:1/-1;font-size:13.5px}
+.ql-checks label{flex-direction:row;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12.5px;padding:2px 10px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ql-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0 10px}
+.ql-meta button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:5px;padding:3px 10px;cursor:pointer}
+.ql-group{margin:22px 0 6px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 6px 6px 0}
+.ql-group b{font-family:var(--display);font-size:17px;font-weight:600;display:block}
+.ql-group span{font-size:13px;color:var(--muted)}
+details.q{border:1px solid var(--line);border-radius:6px;margin:6px 0;background:var(--paper)}
+details.q[open]{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+details.q summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"▸";color:var(--muted);font-size:12px;width:10px;transition:transform .12s}
+details.q[open] summary::before{transform:rotate(90deg)}
+.q .qn{font-weight:600;flex:1;min-width:160px}
+.q .qn small{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px}
+.q .qtags{display:flex;gap:4px;flex-wrap:wrap}
+.q .qr{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.q input[type=checkbox]{width:16px;height:16px;accent-color:var(--good);margin:0;cursor:pointer}
+.q.done .qn{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+.q .qb{padding:4px 14px 12px 36px;font-size:14px}
+.q .hook{font-family:var(--display);font-style:italic;font-size:16px;margin:4px 0 10px;max-width:68ch}
+.q dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0}
+.q dt{color:var(--muted);font-weight:500}
+.q dd{margin:0}
+.tag.t-Boss{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.tag.t-main{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.tag.t-rep{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.q.sealed{background:repeating-linear-gradient(135deg,var(--soft) 0 8px,var(--paper) 8px 16px)}
+.q.sealed .qn{color:var(--muted);font-style:italic}
+.spoil{font:inherit;font-size:12.5px;border:1px dashed var(--line);background:var(--bg);color:var(--muted);border-radius:5px;padding:1px 8px;cursor:pointer}
+.grouped .q .qn small{display:none}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px}
+.cmdlabel{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:0 6px;border-radius:3px;vertical-align:1px;margin-right:4px}
+.cl-player{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.cl-staff{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.cl-mech{background:color-mix(in srgb,var(--link) 16%,transparent);color:var(--link)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.acts div{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--bg)}
+.acts b{display:block;font-family:var(--display);font-size:17px}
+.acts span{font-size:13px;color:var(--muted)}
+@media (max-width:860px){.q .qb{padding-left:14px}.q .qr{width:100%;padding-left:20px}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="brand" href="#main-page"><b>Afterlife Story Wiki</b><small>The Fading · story mode</small></a>
+  <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="side">Contents</button>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the wiki (try “tomes”, “daily”, “tracker”)" autocomplete="off" aria-label="Search the wiki">
+    <div class="results" id="results" hidden></div>
+  </div>
+</div></header>
+
+<div class="shell">
+<nav class="side" id="side" aria-label="Contents">
+  <h4>Start here</h4>
+  <a href="#main-page">Main page</a>
+  <a href="#getting-started">Getting started</a>
+  <a href="#journal">The story journal</a>
+  <a href="#tracking">Quest markers and tracking</a>
+  <a href="#faq">Frequently asked questions</a>
+  <h4>Quests</h4>
+  <a href="#quests">Quest list</a>
+  <a href="#chapters">Chapters and acts</a>
+  <a href="#side-stories">Side stories</a>
+  <a href="#repeatables">Dailies and weeklies</a>
+  <a href="#milestones">Milestones</a>
+  <a href="#fights">Quest fights and bosses</a>
+  <a href="#rewards">Rewards</a>
+  <h4>The world</h4>
+  <a href="#afterlife">The Afterlife</a>
+  <a href="#places">Story places</a>
+  <a href="#wayside">Wayside stops</a>
+  <a href="#people">People</a>
+  <a href="#tomes">Lore tomes</a>
+  <a href="#protection">Protected places and resets</a>
+  <a href="#scrolls">Scroll screens and the resource pack</a>
+  <h4>Reference</h4>
+  <a href="#commands">Player commands</a>
+  <a href="#admin">Staff commands</a>
+  <a href="#spoilers">About spoilers</a>
+</nav>
+
+<main id="main">
+
+<!-- ============================================================ MAIN PAGE -->
+<article id="main-page" data-title="Main page">
+  <h1>Welcome to the Afterlife Story Wiki</h1>
+  <p class="lede-from">The player guide to <i>The Fading</i>, the story mode on Afterlife SMP. Made by Seven.</p>
+  <p>The Afterlife was meant to be a peaceful place, somewhere souls could mingle and make friends. Dangerous monsters still roam it, and lately the light that keeps everyone safe has started to go out. You are the first new soul to arrive in years. The story mode follows what you do about it.</p>
+  <p>The story has <b>237 quests</b>: <b>18 chapters</b> across three acts, plus side stories, wayside stops along the roads, dailies and weeklies, and 29 milestones that track your big survival goals in the background. Every chapter sends you somewhere new, and the plugin builds those places into the world for you.</p>
+  <div class="note"><b>New player?</b>Join and the first quest starts on its own at the Plaza. Read <a href="#getting-started">Getting started</a>, and type <code>/story</code> in game any time to open your journal.</div>
+  <div class="note"><b>Spoiler-free</b>This wiki tells you how everything works and where to go, but not what happens. Boss names are hidden behind a <i>Show name</i> button, and the last two chapters are sealed. See <a href="#spoilers">About spoilers</a>.</div>
+  <h2>Browse</h2>
+  <div class="portal">
+    <a href="#quests"><b>Quest list</b><span>All 237 quests. Search, filter and tick off the ones you've done.</span></a>
+    <a href="#getting-started"><b>Getting started</b><span>Your first hour, from the Plaza to your first chapter.</span></a>
+    <a href="#commands"><b>Player commands</b><span><code>/story</code>, <code>/tomes</code> and everything else you can type.</span></a>
+    <a href="#chapters"><b>Chapters and acts</b><span>The 18 chapters, where they happen and what they pay.</span></a>
+    <a href="#fights"><b>Quest fights</b><span>How bosses and monster waves spawn, and how friends share them.</span></a>
+    <a href="#tomes"><b>Lore tomes</b><span>23 old books about the Afterlife's past.</span></a>
+    <a href="#wayside"><b>Wayside stops</b><span>14 friendly stops along the long roads.</span></a>
+    <a href="#faq"><b>FAQ</b><span>Quick answers to the questions people ask most.</span></a>
+  </div>
+  <h2>The story loop</h2>
+  <ol>
+    <li><b>Arrive.</b> Each chapter starts on its own when you finish the last one and points you to a new place.</li>
+    <li><b>Meet the locals.</b> Every place has a quest giver with a handful of jobs: gathering, building, fishing, taming, crafting and fighting.</li>
+    <li><b>Face the guardian.</b> Most chapters end with a boss fight in that place's arena.</li>
+    <li><b>Bring the light home.</b> Rewards grow chapter by chapter, and you collect a lore tome at each stop.</li>
+  </ol>
+</article>
+
+<!-- ============================================================ GETTING STARTED -->
+<article id="getting-started" data-title="Getting started">
+  <h1>Getting started</h1>
+  <p class="lede-from">From Afterlife Story Wiki · your first hour in the story</p>
+  <h2>1. Arrive at the Plaza</h2>
+  <p>The story begins at <b>the Afterlife Plaza</b>, the spawn town square. Your first quest, <i>The Last Arrival</i>, starts by itself when you join. A boss bar at the top of the screen tells you what to do next, with an arrow and the distance to your target.</p>
+  <h2>2. Meet the Plaza folk</h2>
+  <p>Mira the Greeter, Bram the Baker, Greta the Smith, Tomas the Librarian and Grandma Fern live around the fountain. Right-click an NPC to talk. NPCs with something for you have <b>green sparkles</b> above their heads. When an NPC offers a quest, the conversation ends with two buttons: <b>“I'll do it.”</b> to accept or <b>“Not today.”</b> to decline.</p>
+  <h2>3. Open your journal</h2>
+  <p>Type <code>/story</code> to open the story journal. It shows every act and chapter, your active quests with progress bars, the rewards for each quest, the places you've found and your tomes. See <a href="#journal">The story journal</a>.</p>
+  <h2>4. Follow the markers</h2>
+  <ul>
+    <li>The <b>boss bar</b> shows your tracked quest's next objective, with a direction arrow and distance.</li>
+    <li>A <b>tall beam of light</b> marks the target when you're within about 48 blocks.</li>
+    <li>A <b>trail of particles</b> in front of you points the way when the target is further off.</li>
+  </ul>
+  <h2>5. Keep going</h2>
+  <p>Finish a chapter's main quests and the next chapter starts on its own, so you never have to hunt for the next quest giver. Along the way you'll unlock <a href="#side-stories">side stories</a>, find <a href="#wayside">wayside stops</a>, and pick up <a href="#tomes">lore tomes</a>.</p>
+  <div class="note"><b>Five at a time</b>You can have up to <b>5 active quests</b> at once. Finish or abandon one to take another.</div>
+  <div class="note warn"><b>Bring friends</b>The later chapters are far from spawn and the bosses hit hard. Friends on the same quest step share fights and kill credit. See <a href="#fights">Quest fights</a>.</div>
+</article>
+
+<!-- ============================================================ JOURNAL -->
+<article id="journal" data-title="The story journal">
+  <h1>The story journal</h1>
+  <p class="lede-from">From Afterlife Story Wiki · <code>/story</code></p>
+  <div class="infobox"><div class="ih">Story journal</div><dl>
+    <dt>Command</dt><dd><code>/story</code></dd>
+    <dt>Alias</dt><dd><code>/afterlifestory</code></dd>
+    <dt>Title</dt><dd>The Story So Far</dd>
+    <dt>Looks like</dt><dd>A parchment scroll</dd>
+  </dl></div>
+  <p>The journal is your home base for the story. It opens as a scroll on your screen with clickable buttons, not a chest menu.</p>
+  <h2>What's in it</h2>
+  <ul>
+    <li><b>Acts and chapters</b>: the three acts and the chapters in each, with which ones you've finished.</li>
+    <li><b>Quests</b>: each quest's status, its objectives with progress bars, and its rewards.</li>
+    <li><b>Places</b>: the codex of places you've discovered. You can also open it with <code>/story codex</code>.</li>
+    <li><b>Tomes</b>: the lore tomes you've collected. See <a href="#tomes">Lore tomes</a>.</li>
+    <li><b>Tracker toggle</b>: show or hide the boss bar.</li>
+  </ul>
+  <h2>Quick commands</h2>
+  <div class="tw"><table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>/story</code></td><td>Open the journal</td></tr>
+    <tr><td><code>/story list</code></td><td>List your active quests and their objectives in chat. The tracked one has a green dot.</td></tr>
+    <tr><td><code>/story track &lt;id&gt;</code></td><td>Track an active quest on the boss bar</td></tr>
+    <tr><td><code>/story abandon &lt;id&gt;</code></td><td>Give up an active quest</td></tr>
+    <tr><td><code>/story codex</code></td><td>Places you've found</td></tr>
+    <tr><td><code>/story tracker</code></td><td>Show or hide the boss bar</td></tr>
+  </table></div>
+  <p>Quest ids are shown in grey in <code>/story list</code>, and in each quest's details in the <a href="#quests">Quest list</a>. Tab-complete works for <code>track</code> and <code>abandon</code>.</p>
+</article>
+
+<!-- ============================================================ TRACKING -->
+<article id="tracking" data-title="Quest markers and tracking">
+  <h1>Quest markers and tracking</h1>
+  <p class="lede-from">From Afterlife Story Wiki · how the story shows you the way</p>
+  <h2>The boss bar</h2>
+  <p>A purple, segmented boss bar at the top of the screen shows your tracked quest's next objective, a direction arrow and the distance. New quests are tracked automatically. Switch to another with <code>/story track &lt;id&gt;</code>. Hide or show the bar with <code>/story tracker</code> (also <code>/story hide</code> and <code>/story show</code>).</p>
+  <p>When you have no active quest, the bar points you to the next quest giver instead.</p>
+  <h2>On-screen markers</h2>
+  <div class="tw"><table>
+    <tr><th>Marker</th><th>What it means</th></tr>
+    <tr><td><span class="cmdlabel cl-mech">Beam</span> Tall white particle beam</td><td>Your target, seen from about 48 blocks away</td></tr>
+    <tr><td><span class="cmdlabel cl-mech">Trail</span> Particles in front of you</td><td>The direction to a target that's further away</td></tr>
+    <tr><td><span class="cmdlabel cl-mech">Sparkle</span> Green sparkles over an NPC</td><td>That NPC has something for you</td></tr>
+    <tr><td><span class="cmdlabel cl-mech">Title</span> “Discovered!” on screen</td><td>You found a new place. It's added to your codex.</td></tr>
+  </table></div>
+  <h2>Progress messages</h2>
+  <p>Progress updates appear in chat as you work through objectives. Starting a quest shows <b>✦ Quest Started</b>, and finishing one shows <b>QUEST COMPLETE</b> on screen.</p>
+</article>
+
+<!-- ============================================================ QUEST LIST -->
+<article id="quests" data-title="Quest list">
+  <h1>Quest list</h1>
+  <p class="lede-from">From Afterlife Story Wiki · every quest in the story, without spoilers</p>
+  <p>Search and filter all 237 quests. Click a quest to see its hook, who gives it, what it needs first and what it pays. Tick the box to mark a quest done. Ticks are saved in this browser only.</p>
+  <div class="ql-controls" id="qlc">
+    <label class="wide">Search quests<input type="search" id="ql-q" placeholder="Name, quest giver, place or activity"></label>
+    <label>Group<select id="ql-g">
+      <option value="">All quests</option><option value="story">Story chapters</option><option value="side">Side stories</option><option value="wayside">Wayside stops</option><option value="milestone">Milestones</option>
+    </select></label>
+    <label>Chapter<select id="ql-c"><option value="">Any chapter</option></select></label>
+    <label>Sort<select id="ql-s">
+      <option value="story">Story order</option><option value="money">Money, high to low</option><option value="name">Name, A to Z</option>
+    </select></label>
+    <div class="wide"><div style="font-size:12px;color:var(--muted);font-weight:500;margin-bottom:4px">Activity</div><div class="chips" id="ql-tags"></div></div>
+    <div class="ql-checks">
+      <label><input type="checkbox" id="ql-main"> Main quests only</label>
+      <label><input type="checkbox" id="ql-rep"> Dailies and weeklies only</label>
+      <label><input type="checkbox" id="ql-boss"> Boss fights only</label>
+      <label><input type="checkbox" id="ql-done"> Hide quests I've ticked</label>
+    </div>
+  </div>
+  <div class="ql-meta"><span id="ql-count"></span><span><button type="button" id="ql-reset">Clear filters</button></span></div>
+  <div id="ql-list"></div>
+</article>
+
+<!-- ============================================================ CHAPTERS -->
+<article id="chapters" data-title="Chapters and acts">
+  <h1>Chapters and acts</h1>
+  <p class="lede-from">From Afterlife Story Wiki · the shape of the story</p>
+  <p>The main story has 18 chapters in three acts. Each chapter starts on its own as soon as you finish the previous chapter's main quests. Finishing all of a chapter's main quests also pays a <b>chapter bonus</b>, and the bonus grows every chapter.</p>
+  <div class="acts">
+    <div><b>Act I: The Dimming</b><span>Chapters 1 to 6. The Plaza, the mine, the woods, the tower and the harbor.</span></div>
+    <div><b>Act II: The Unravelling</b><span>Chapters 7 to 12. The far lands: snow, sea, fire, sand, swamp and sky.</span></div>
+    <div><b>Act III: The Hollow Heart</b><span>Chapters 13 to 18. The story comes home, then goes further than ever.</span></div>
+  </div>
+  <div class="tw" id="ch-table"></div>
+  <p>Places get further from spawn as the story goes on. Act I places are a few thousand blocks out, and Act III places are tens of thousands of blocks away, so plan for long trips (a horse, a boat, or wings later on).</p>
+  <div class="seealso">See also: <a href="#quests">Quest list</a> · <a href="#places">Story places</a> · <a href="#rewards">Rewards</a></div>
+</article>
+
+<!-- ============================================================ SIDE STORIES -->
+<article id="side-stories" data-title="Side stories">
+  <h1>Side stories</h1>
+  <p class="lede-from">From Afterlife Story Wiki · optional quests from friends around the Afterlife</p>
+  <p>Side stories don't count toward finishing a chapter. They unlock as you progress and come from people you've already met, plus a couple of new faces.</p>
+  <div class="tw"><table>
+    <tr><th>Storyline</th><th>From</th><th>About</th></tr>
+    <tr><td>The Wandering Merchant</td><td>Tobias the Wanderer, at the Plaza</td><td>A merchant of odd things. Rare wares, a daily errand, and a long journey to see the whole world.</td></tr>
+    <tr><td>The Secret Grove</td><td>Grandma Fern</td><td>Fern knows of a hidden grove where things still grow. Find it, bring it bees, and gather every flower.</td></tr>
+    <tr><td>The Crypt</td><td>The Crypt Keeper</td><td>Someone is whispering from below. Clear the Forgotten Crypt, a dungeon run, then patrol it weekly.</td></tr>
+    <tr><td>Small kindnesses</td><td>Mira</td><td>Write a welcome letter for the next soul, and leave a gift on doorsteps every day.</td></tr>
+    <tr><td>Friends and races</td><td>Ranger Wren, Tomas</td><td>Tame a loyal companion, then race from the Plaza to the Harbor in the Plaza Derby.</td></tr>
+    <tr><td>Patrols and orders</td><td>Ranger Wren, Greta, Astronomer Pell</td><td>Daily monster patrols, daily ore orders and a weekly hunt for fallen stars.</td></tr>
+  </table></div>
+  <div class="note"><b>The crypt is a dungeon</b>“Clear the Crypt” and “Crypt Patrol” are finished by completing the Forgotten Crypt dungeon run from start to end. Bring a group.</div>
+</article>
+
+<!-- ============================================================ REPEATABLES -->
+<article id="repeatables" data-title="Dailies and weeklies">
+  <h1>Dailies and weeklies</h1>
+  <p class="lede-from">From Afterlife Story Wiki · quests you can do again</p>
+  <p>Repeatable quests come back after a cooldown. The cooldown starts when you finish the quest, so a daily is ready again 24 hours after you hand it in.</p>
+  <div class="tw"><table>
+    <tr><th>Quest</th><th>From</th><th>Repeats</th><th class="n">Money</th></tr>
+    <tr><td>Copperbrook Contract</td><td>Dusty Pete</td><td>Every 12 hours</td><td class="n">1,500</td></tr>
+    <tr><td>Daily Catch</td><td>Captain Coral</td><td>Daily</td><td class="n">1,800</td></tr>
+    <tr><td>A Small Kindness</td><td>Mira</td><td>Daily</td><td class="n">1,500</td></tr>
+    <tr><td>Tobias's Errand</td><td>Tobias the Wanderer</td><td>Daily</td><td class="n">2,400</td></tr>
+    <tr><td>Ore Order</td><td>Greta</td><td>Daily</td><td class="n">2,700</td></tr>
+    <tr><td>Monster Patrol</td><td>Ranger Wren</td><td>Daily</td><td class="n">3,000</td></tr>
+    <tr><td>Falling Stars</td><td>Astronomer Pell</td><td>Weekly</td><td class="n">18,000</td></tr>
+    <tr><td>Crypt Patrol</td><td>The Crypt Keeper</td><td>Weekly</td><td class="n">18,000</td></tr>
+  </table></div>
+  <p>Three more repeatables open up after the story ends. They're sealed in the quest list.</p>
+</article>
+
+<!-- ============================================================ MILESTONES -->
+<article id="milestones" data-title="Milestones">
+  <h1>Milestones</h1>
+  <p class="lede-from">From Afterlife Story Wiki · big survival goals, tracked in the background</p>
+  <div class="infobox"><div class="ih">Milestones</div><dl>
+    <dt>Quests</dt><dd>29</dd>
+    <dt>Starts</dt><dd>On their own, silently</dd>
+    <dt>Fights</dt><dd>The natural world (nothing spawned)</dd>
+    <dt>Full set bonus</dt><dd>75,000 and the Milestone Star</dd>
+  </dl></div>
+  <p>Milestones are the big goals every survivor works toward: full iron, diamonds, the Nether, enchanting, elytra, full netherite, a beacon, the Ender Dragon, the Wither, the Warden, the trial chambers and more. They run quietly in the background from the moment you join, and you don't need to accept them.</p>
+  <p>Items you already carry count. Advancements you've already earned count too. Milestone fights use the normal world: you summon the Wither yourself and find the Warden in the deep dark.</p>
+  <p>Finish every milestone for a <b>75,000</b> bonus and the glowing <b>Milestone Star</b>. Browse them in the <a href="#quests">Quest list</a> with the <i>Milestones</i> group.</p>
+</article>
+
+<!-- ============================================================ FIGHTS -->
+<article id="fights" data-title="Quest fights and bosses">
+  <h1>Quest fights and bosses</h1>
+  <p class="lede-from">From Afterlife Story Wiki · how bosses and monster waves work</p>
+  <p>Every quest that asks you to fight something spawns what you fight. You don't need to go looking for a spawner or wait for night.</p>
+  <h2>When a fight starts</h2>
+  <p>A fight starts when your quest is on that step and you come within <b>24 blocks</b> of the place's edge. Fights that don't belong to a place happen at the home of the NPC who gave you the quest.</p>
+  <h2>Bosses</h2>
+  <ul>
+    <li>Each story place has an <b>arena</b>, such as a deep cavern, a flooded nave or a burial chamber. The boss rises there, and a title tells you it has risen.</li>
+    <li>Bosses have their own models, two special moves each, and a <b>second phase below half health</b>.</li>
+    <li>There's one boss per quest step at a time, shared by everyone on that step. Friends who arrive later join the same fight.</li>
+    <li>If you pull a boss more than <b>40 blocks</b> from its arena, it walks back.</li>
+    <li>A boss that dies without a player kill (lava, for example) gives no credit and rises again after <b>30 seconds</b>.</li>
+    <li>After a win, the boss only rises again for players who still need it.</li>
+  </ul>
+  <h2>Monster waves</h2>
+  <ul>
+    <li>Kill quests at a place spawn the monsters around you in waves: <b>4 at a time</b> for one player, <b>2 more for each extra player</b>, up to 10.</li>
+    <li>Another one appears about every 4 seconds as they fall, but never more than your group still needs.</li>
+    <li>Quest monsters don't burn in daylight, and quest creepers never break blocks.</li>
+  </ul>
+  <h2>Sharing with friends</h2>
+  <p>Everyone on the same quest step within <b>48 blocks</b> of a kill (or inside the place, or who hit the boss) gets credit, not only the player who landed the last hit. Each kill counts once for everyone nearby.</p>
+  <h2>Leaving a fight</h2>
+  <p>If nobody who needs a fight is within <b>64 blocks</b> for <b>45 seconds</b>, its monsters are removed. Coming back starts the fight fresh.</p>
+  <h2>Fights that use the normal world</h2>
+  <p>Milestones (the Dragon, the Wither, the Warden and so on), dailies and weeklies, the Plaza's pest control, your first-night survival and the Nether ghasts don't spawn anything. Go find them out in the world.</p>
+  <div class="note"><b>No boss names here</b>Each boss's name is hidden behind a <i>Show name</i> button in the <a href="#quests">Quest list</a>. You'll meet them all in game.</div>
+</article>
+
+<!-- ============================================================ REWARDS -->
+<article id="rewards" data-title="Rewards">
+  <h1>Rewards</h1>
+  <p class="lede-from">From Afterlife Story Wiki · what the story pays</p>
+  <ul>
+    <li><b>Money</b> goes straight into your balance, the same money you use with the server's sell shop and economy.</li>
+    <li><b>Experience</b> is paid as XP points.</li>
+    <li><b>Items</b> go into your inventory: food, tools, diamonds, netherite and named keepsakes.</li>
+    <li><b>Chapter bonuses</b> pay out when you finish all of a chapter's main quests.</li>
+  </ul>
+  <h2>How rewards grow</h2>
+  <p>Rewards scale up chapter by chapter. A Chapter 1 quest pays around 450, a Chapter 10 quest around 4,500, and boss quests pay about three times a normal quest in their chapter. See the <a href="#chapters">chapter table</a> for each chapter's bonus.</p>
+  <h2>Embers and keepsakes</h2>
+  <p>Beating a chapter's boss earns you an <b>Ember</b>, plus a keepsake from the person who asked for your help: a pick, a bow, a trident, boots and more. What the Embers are for is part of the story.</p>
+  <h2>Place rewards</h2>
+  <p>Discovering a place can pay a small bonus, and chests in story places refill with extra loot. See <a href="#protection">Protected places and resets</a>.</p>
+</article>
+
+<!-- ============================================================ AFTERLIFE -->
+<article id="afterlife" data-title="The Afterlife">
+  <h1>The Afterlife</h1>
+  <p class="lede-from">From Afterlife Story Wiki · the setting, without spoilers</p>
+  <p>The Afterlife is where souls go next. It was meant to be peaceful: a place to mingle, make friends and remember each other. Dangerous monsters still roam the roads.</p>
+  <h2>The Hearthfire</h2>
+  <p>The Afterlife's light is the <b>Hearthfire</b>, which burns in the Plaza fountain. People say it feeds on what souls are to one another: names, memories, kindness. Lanterns all over the world borrow their light from it.</p>
+  <h2>The Fading</h2>
+  <p>The Hearthfire is dying. When souls lose their friends and their memories, they begin to <b>fade</b>, and the grey spreads. Nobody new has arrived in years, until you.</p>
+  <p>Friendship is what keeps people from fading, which is why so many quests are about helping, feeding and remembering your neighbors as much as fighting.</p>
+  <h2>The three acts</h2>
+  <ul>
+    <li><b>Act I: The Dimming.</b> A half-dark Plaza and the neighbors holding on.</li>
+    <li><b>Act II: The Unravelling.</b> Following the grey through the far lands.</li>
+    <li><b>Act III: The Hollow Heart.</b> You'll find out.</li>
+  </ul>
+</article>
+
+<!-- ============================================================ PLACES -->
+<article id="places" data-title="Story places">
+  <h1>Story places</h1>
+  <p class="lede-from">From Afterlife Story Wiki · where the story takes you</p>
+  <p>Every chapter happens somewhere. All of the story places except the Plaza are built into the world by the story plugin itself: castles, a harbor town with a lighthouse, a flooded chapel, a forge in a volcano and more. Most are about 100 by 100 blocks, many with halls underground. The quest marker points you to each one, and you get a “Discovered!” title the first time you walk in.</p>
+  <div class="tw"><table>
+    <tr><th class="n">Ch.</th><th>Place</th><th>What it is</th><th>Who lives there</th></tr>
+    <tr><td class="n">1–2</td><td>The Afterlife Plaza</td><td>The spawn town square, around the Hearthfire fountain</td><td>Mira, Bram, Greta, Tomas, Grandma Fern, Tobias</td></tr>
+    <tr><td class="n">3</td><td>Copperbrook Mine</td><td>A copper mine with deep tunnels</td><td>Dusty Pete</td></tr>
+    <tr><td class="n">4</td><td>Ranger's Lodge</td><td>A forest cabin in the Whispering Woods</td><td>Ranger Wren</td></tr>
+    <tr><td class="n">5</td><td>The Lantern Tower</td><td>A wizard tower full of lanterns and books</td><td>Professor Quill</td></tr>
+    <tr><td class="n">6</td><td>Saltmeadow Harbor</td><td>A fishing harbor on the coast with a lighthouse</td><td>Captain Coral</td></tr>
+    <tr><td class="n">7</td><td>Frostfang Lodge and Ice Mine</td><td>A mountain lodge in the snow, with an ice mine nearby</td><td>Bjorn</td></tr>
+    <tr><td class="n">8</td><td>The Sunken Chapel</td><td>A chapel half under the sea</td><td>Sister Vael</td></tr>
+    <tr><td class="n">9</td><td>The Emberforge</td><td>A great forge inside a volcano</td><td>Thane Borric</td></tr>
+    <tr><td class="n">10</td><td>Bonewaste Oasis and the Sunken Tomb</td><td>A desert oasis, and a sealed tomb in the dunes</td><td>Nadira</td></tr>
+    <tr><td class="n">11</td><td>Granny Hesk's Hut</td><td>A witch's hut in Gloomwood Swamp</td><td>Granny Hesk</td></tr>
+    <tr><td class="n">12</td><td>Skyreach Observatory and the Fallen Star</td><td>A star tower above the clouds, and a crater nearby</td><td>Astronomer Pell</td></tr>
+    <tr><td class="n">13</td><td>The Rift</td><td>Something splitting the world open, east of the Plaza</td><td>(Mira and Tomas send you)</td></tr>
+    <tr><td class="n">14</td><td>The Crystal Caverns</td><td>Singing crystal caves deep underground</td><td>Gemma</td></tr>
+    <tr><td class="n">15</td><td>Redcloak Hideout</td><td>A bandit fort in the hills</td><td>Captain Rhys</td></tr>
+    <tr><td class="n">16</td><td>The Ember Gate</td><td>A fortress gate in the Nether</td><td>Ash the Gatekeeper</td></tr>
+    <tr><td class="n">17–18</td><td colspan="3"><i>Sealed. You'll find out when you get there.</i></td></tr>
+  </table></div>
+  <h2>Side story places</h2>
+  <ul>
+    <li><b>A secret grove</b>: Grandma Fern will tell you about it. Finding it is the quest.</li>
+    <li><b>The Forgotten Crypt</b>: a crypt dungeon, home of the Crypt Keeper.</li>
+  </ul>
+  <p>Places are spread further from spawn the deeper you get into the story. Act I places are a few thousand blocks out, Act II about 12,000 to 26,000, and Act III further still. Use <code>/story codex</code> to see the places you've found.</p>
+  <div class="seealso">See also: <a href="#protection">Protected places and resets</a> · <a href="#wayside">Wayside stops</a></div>
+</article>
+
+<!-- ============================================================ WAYSIDE -->
+<article id="wayside" data-title="Wayside stops">
+  <h1>Wayside stops</h1>
+  <p class="lede-from">From Afterlife Story Wiki · friends along the long roads</p>
+  <p>Fourteen smaller places sit along the roads between the story places, so the long journeys have something to find on the way. Each one has a friendly keeper with <b>two short side quests</b>, and chests with loot that matches that part of the story.</p>
+  <div class="tw"><table>
+    <tr><th>Stop</th><th>Keeper</th><th>Quests</th></tr>
+    <tr><td>The Crossroads Inn</td><td>Marta the Innkeeper</td><td>A Full Pantry · Rowdy Regulars</td></tr>
+    <tr><td>Miller's Farm</td><td>Old Hob</td><td>Harvest Help · Pests in the Fields</td></tr>
+    <tr><td>The Ruined Watchtower</td><td>Sergeant Pike</td><td>Rebuild the Watch · Signal Fires</td></tr>
+    <tr><td>The Wreck of the Gull</td><td>Finn the Castaway</td><td>Castaway · Lost Cargo</td></tr>
+    <tr><td>The Wayside Shrine</td><td>Sister Ivy</td><td>Candles for the Shrine · Flowers for a Friend</td></tr>
+    <tr><td>Old Ott's Cabin</td><td>Old Ott</td><td>Wood for Winter · Unwelcome Neighbours</td></tr>
+    <tr><td>Glowcap Grotto</td><td>Mossy the Mushroom Keeper</td><td>Glowcap Gathering · Bright Ideas</td></tr>
+    <tr><td>The Dusty Lantern Inn</td><td>Kesh the Caravan Master</td><td>Caravan Colours · Husks on the Road</td></tr>
+    <tr><td>Redcloak Lookout</td><td>Rook the Reformed</td><td>A Change of Colours · Paying It Back</td></tr>
+    <tr><td>Pilgrim's Rest</td><td>Brother Alder</td><td>Bread for Pilgrims · Light the Way</td></tr>
+    <tr><td>Farwatch Tower</td><td>Watcher Lin</td><td>Eyes on the Horizon · Night Watch</td></tr>
+    <tr><td>The Last Lantern Inn</td><td>Bella</td><td>Last Hot Meal · Brave Travellers</td></tr>
+    <tr><td>Frontier Homestead</td><td>Gus</td><td>Frontier Fences · Grow the Herd</td></tr>
+    <tr><td>The Cartographer's Cabin</td><td>Mapmaker Odo</td><td>Blank Maps · The Explorer's Eye</td></tr>
+  </table></div>
+  <p>There are also a few more stops later in the story. They're sealed in the quest list.</p>
+  <div class="note"><b>No fast travel</b>There are no waystones. Wayside stops are places to rest, trade favors and restock on a long trip, not teleporters.</div>
+</article>
+
+<!-- ============================================================ PEOPLE -->
+<article id="people" data-title="People">
+  <h1>People</h1>
+  <p class="lede-from">From Afterlife Story Wiki · the souls who give you quests</p>
+  <p>Right-click anyone to talk. NPCs with a quest for you have green sparkles overhead. Some say a few idle lines when they have nothing for you.</p>
+  <h2>The Plaza</h2>
+  <div class="tw"><table>
+    <tr><th>Name</th><th>Role</th></tr>
+    <tr><td>Mira the Greeter</td><td>The first face you meet. Holds the town together.</td></tr>
+    <tr><td>Bram the Baker</td><td>Still bakes for the ones who don't come anymore.</td></tr>
+    <tr><td>Greta the Smith</td><td>Tools, blades and ore orders.</td></tr>
+    <tr><td>Tomas the Librarian</td><td>Copies names before they fade.</td></tr>
+    <tr><td>Grandma Fern</td><td>The Plaza garden, a lost cat, and a secret.</td></tr>
+    <tr><td>Tobias the Wanderer</td><td>A merchant with odd wares and odder errands.</td></tr>
+  </table></div>
+  <h2>Out in the world</h2>
+  <div class="tw"><table>
+    <tr><th>Name</th><th>Where</th><th class="n">Chapter</th></tr>
+    <tr><td>Dusty Pete</td><td>Copperbrook Mine</td><td class="n">3</td></tr>
+    <tr><td>Ranger Wren</td><td>Ranger's Lodge</td><td class="n">4</td></tr>
+    <tr><td>Professor Quill</td><td>The Lantern Tower</td><td class="n">5</td></tr>
+    <tr><td>Captain Coral</td><td>Saltmeadow Harbor</td><td class="n">6</td></tr>
+    <tr><td>Bjorn</td><td>Frostfang Lodge</td><td class="n">7</td></tr>
+    <tr><td>Sister Vael</td><td>The Sunken Chapel</td><td class="n">8</td></tr>
+    <tr><td>Thane Borric</td><td>The Emberforge</td><td class="n">9</td></tr>
+    <tr><td>Nadira</td><td>Bonewaste Oasis</td><td class="n">10</td></tr>
+    <tr><td>Granny Hesk</td><td>Gloomwood Swamp</td><td class="n">11</td></tr>
+    <tr><td>Astronomer Pell</td><td>Skyreach Observatory</td><td class="n">12</td></tr>
+    <tr><td>Gemma</td><td>The Crystal Caverns</td><td class="n">14</td></tr>
+    <tr><td>Captain Rhys</td><td>Redcloak Hideout</td><td class="n">15</td></tr>
+    <tr><td>Ash the Gatekeeper</td><td>The Ember Gate (Nether)</td><td class="n">16</td></tr>
+    <tr><td>The Crypt Keeper</td><td>The Forgotten Crypt</td><td class="n">Side story</td></tr>
+  </table></div>
+  <p>The wayside keepers are listed on <a href="#wayside">Wayside stops</a>.</p>
+</article>
+
+<!-- ============================================================ TOMES -->
+<article id="tomes" data-title="Lore tomes">
+  <h1>Lore tomes</h1>
+  <p class="lede-from">From Afterlife Story Wiki · <code>/tomes</code></p>
+  <div class="infobox"><div class="ih">Lore tomes</div><dl>
+    <dt>Command</dt><dd><code>/tomes</code></dd>
+    <dt>Alias</dt><dd><code>/lore</code></dd>
+    <dt>Total</dt><dd>23</dd>
+    <dt>Numbered</dt><dd>19</dd>
+    <dt>Hidden</dt><dd>4</dd>
+  </dl></div>
+  <p>The history of the Afterlife is told in 23 old tomes, written long before you arrived by someone who signs only as <b>the Archivist</b>. A tome is a rolled scroll: right-click it and it unrolls on your screen.</p>
+  <h2>How to get them</h2>
+  <ul>
+    <li><b>Chapter tomes:</b> you're handed one as you reach each chapter.</li>
+    <li><b>Hidden tomes:</b> four more wait at secret places. Finding a place is enough to get its tome.</li>
+    <li><b>Lost one?</b> <code>/tomes</code> opens your collection. Read any tome you've found and get a lost copy back.</li>
+  </ul>
+  <h2>The first tomes</h2>
+  <div class="tw"><table>
+    <tr><th class="n">#</th><th>Title</th><th>You get it</th></tr>
+    <tr><td class="n">I</td><td>The Hearthfire</td><td>On arrival</td></tr>
+    <tr><td class="n">II</td><td>On Keeping Names</td><td>End of Chapter 1</td></tr>
+    <tr><td class="n">III</td><td>What Fading Is</td><td>End of Chapter 2</td></tr>
+    <tr><td class="n">IV</td><td>The Deep at Copperbrook</td><td>Chapter 3</td></tr>
+    <tr><td class="n">V</td><td>The Rangers of the Woods</td><td>Chapter 4</td></tr>
+    <tr><td class="n">VI</td><td>The Seven Lanterns</td><td>Chapter 5</td></tr>
+    <tr><td class="n">VII</td><td>The Lighthouse</td><td>Chapter 6</td></tr>
+    <tr><td class="n">VIII–XIX</td><td colspan="2"><i>Unlock as you go. Titles left out to keep things spoiler-free.</i></td></tr>
+  </table></div>
+</article>
+
+<!-- ============================================================ PROTECTION -->
+<article id="protection" data-title="Protected places and resets">
+  <h1>Protected places and resets</h1>
+  <p class="lede-from">From Afterlife Story Wiki · why you can't dig up the mine</p>
+  <h2>Protection</h2>
+  <p>Every story place and wayside stop is claimed and protected. Inside one, you can only break or place the blocks your current quest asks for, such as copper ore at Copperbrook while you're mining it, or flowers in the Plaza garden while you're planting. <b>Torches, ladders and scaffolding</b> are always allowed. You can't claim land over a story place.</p>
+  <h2>Resets</h2>
+  <p>Places fix themselves. When someone with a quest there comes near, the place rebuilds: damage is repaired, ores grow back and chests refill. A place resets at most <b>once every 10 minutes</b>, and never while someone is standing inside it.</p>
+  <h2>Chest loot</h2>
+  <p>Chests in story places refill on every reset with normal supplies plus bonus loot that gets better as the story goes on:</p>
+  <div class="tw"><table>
+    <tr><th>Tier</th><th>Examples</th></tr>
+    <tr><td>Act I</td><td>Iron, gold, emeralds, enchanted books, name tags, saddles, music discs</td></tr>
+    <tr><td>Act II</td><td>Diamonds, stronger books, a rare Mending, armor trims, netherite scrap</td></tr>
+    <tr><td>Act III and the Nether</td><td>Mending, top-level books, netherite scrap and debris, totems, the netherite upgrade template</td></tr>
+  </table></div>
+  <p>Each tier also has a rare named item. The Plaza has no bonus loot.</p>
+</article>
+
+<!-- ============================================================ SCROLLS -->
+<article id="scrolls" data-title="Scroll screens and the resource pack">
+  <h1>Scroll screens and the resource pack</h1>
+  <p class="lede-from">From Afterlife Story Wiki · the parchment look</p>
+  <p>Every story screen opens as a scroll on your screen with clickable buttons: the journal, quest pages, conversations, quest offers, places and tomes.</p>
+  <ul>
+    <li><b>Conversations</b> show a few lines a page. Click <b>Continue</b> to read on, and <b>Farewell</b> to end. A conversation you walk away from finishes by itself after 90 seconds.</li>
+    <li><b>Quest offers</b> end with <b>“I'll do it.”</b> and <b>“Not today.”</b></li>
+    <li><b>Parchment:</b> if you accept the server resource pack, scrolls are drawn on parchment in serif ink. If you declined it, you get the same scroll on Minecraft's plain dark panel, and everything still works.</li>
+  </ul>
+</article>
+
+<!-- ============================================================ COMMANDS -->
+<article id="commands" data-title="Player commands">
+  <h1>Player commands</h1>
+  <p class="lede-from">From Afterlife Story Wiki · every story command a player can use</p>
+  <p>Labels: <span class="cmdlabel cl-player">Player</span> anyone can use it · <span class="cmdlabel cl-mech">Button</span> a clickable button on a scroll, not a typed command · <span class="cmdlabel cl-staff">Staff</span> operators only.</p>
+  <h2>Story journal</h2>
+  <div class="tw"><table>
+    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
+    <tr><td><code>/story</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>Open the story journal</td></tr>
+    <tr><td><code>/afterlifestory</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>Same as <code>/story</code></td></tr>
+    <tr><td><code>/story list</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>Your active quests and objectives in chat (also <code>/story active</code>)</td></tr>
+    <tr><td><code>/story track &lt;id&gt;</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>Track an active quest on the boss bar</td></tr>
+    <tr><td><code>/story abandon &lt;id&gt;</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>Give up an active quest.</td></tr>
+    <tr><td><code>/story codex</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>The places you've discovered</td></tr>
+    <tr><td><code>/story tracker</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>Show or hide the quest boss bar</td></tr>
+    <tr><td><code>/story hide</code> · <code>/story show</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>Hide or show the boss bar directly</td></tr>
+    <tr><td><code>/story help</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>The command list in chat</td></tr>
+  </table></div>
+  <h2>Lore tomes</h2>
+  <div class="tw"><table>
+    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
+    <tr><td><code>/tomes</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>Open your tome collection: read any tome you've found, and get lost copies back</td></tr>
+    <tr><td><code>/lore</code></td><td><span class="cmdlabel cl-player">Player</span></td><td>Same as <code>/tomes</code></td></tr>
+  </table></div>
+  <h2>Scroll buttons</h2>
+  <div class="tw"><table>
+    <tr><th>Button</th><th>Who</th><th>What it does</th></tr>
+    <tr><td><b>I'll do it.</b></td><td><span class="cmdlabel cl-mech">Button</span></td><td>Accept a quest an NPC offers</td></tr>
+    <tr><td><b>Not today.</b></td><td><span class="cmdlabel cl-mech">Button</span></td><td>Decline it. Talk to them again later to get the offer back.</td></tr>
+    <tr><td><b>Continue</b></td><td><span class="cmdlabel cl-mech">Button</span></td><td>Next page of a conversation</td></tr>
+    <tr><td><b>Farewell</b></td><td><span class="cmdlabel cl-mech">Button</span></td><td>End a conversation</td></tr>
+  </table></div>
+  <h2>Actions in the world</h2>
+  <div class="tw"><table>
+    <tr><th>Action</th><th>What it does</th></tr>
+    <tr><td>Right-click an NPC</td><td>Talk, accept quests, hand in deliveries (you can hand in part of a delivery and finish later)</td></tr>
+    <tr><td>Right-click a tome</td><td>Unroll it and read it</td></tr>
+    <tr><td>Right-click a lectern, bell or lever</td><td>Some quests ask you to use a block at a place. The objective tells you which.</td></tr>
+  </table></div>
+  <p class="seealso">Permission: <code>afterlifequests.use</code>, which every player has by default.</p>
+</article>
+
+<!-- ============================================================ ADMIN -->
+<article id="admin" data-title="Staff commands">
+  <h1>Staff commands</h1>
+  <p class="lede-from">From Afterlife Story Wiki · for server staff only</p>
+  <div class="note warn"><b>Staff only</b>These need <code>afterlifequests.admin</code> (operators by default). Players can't use them. <code>/aq</code> is short for <code>/afterlifequests</code>.</div>
+  <h2>Players and quests</h2>
+  <div class="tw"><table>
+    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
+    <tr><td><code>/aq start|complete|abandon|skipstage &lt;player&gt; &lt;quest&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Start, finish, drop or skip a step of a player's quest</td></tr>
+    <tr><td><code>/aq stage &lt;player&gt; &lt;quest&gt; &lt;n&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Jump a player to a quest step</td></tr>
+    <tr><td><code>/aq reset &lt;player&gt; [quest]</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Reset a player's story, or one quest</td></tr>
+    <tr><td><code>/aq info &lt;player&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>A player's story progress</td></tr>
+    <tr><td><code>/aq quests</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>List every quest and its id</td></tr>
+    <tr><td><code>/aq trigger &lt;player&gt; &lt;key&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Fire a quest trigger for a player</td></tr>
+    <tr><td><code>/aq reload</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Reload quests, places, NPCs and settings</td></tr>
+  </table></div>
+  <h2>Places</h2>
+  <div class="tw"><table>
+    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
+    <tr><td><code>/aq poi list</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Every place and where it is</td></tr>
+    <tr><td><code>/aq poi buildhere &lt;id&gt; [force]</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Build a place where you stand</td></tr>
+    <tr><td><code>/aq poi buildall</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Build every place not built yet</td></tr>
+    <tr><td><code>/aq poi reset &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Rebuild a place now</td></tr>
+    <tr><td><code>/aq poi undo &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Remove a place and put the original land back</td></tr>
+    <tr><td><code>/aq poi movehere &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Move a place to where you stand</td></tr>
+    <tr><td><code>/aq poi tp &lt;id&gt; [player]</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Teleport to a place</td></tr>
+    <tr><td><code>/aq poi claim &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Remake a place's land claim</td></tr>
+  </table></div>
+  <h2>NPCs</h2>
+  <div class="tw"><table>
+    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
+    <tr><td><code>/aq npc placeall</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Place every NPC that has no spot yet</td></tr>
+    <tr><td><code>/aq npc movehere &lt;id&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Move an NPC to where you stand</td></tr>
+    <tr><td><code>/aq npc replace &lt;poi&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Re-place one place's NPCs from scratch</td></tr>
+    <tr><td><code>/aq npc face &lt;poi&gt; out|in</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Turn a place's NPCs to face out or in</td></tr>
+  </table></div>
+  <h2>Fights</h2>
+  <div class="tw"><table>
+    <tr><th>Command</th><th>Who</th><th>What it does</th></tr>
+    <tr><td><code>/aq encounter list</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Fights running now</td></tr>
+    <tr><td><code>/aq encounter audit</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Every fight in the story and what it spawns where</td></tr>
+    <tr><td><code>/aq encounter spawn &lt;player&gt; &lt;quest&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>Start a player's current fight right away</td></tr>
+    <tr><td><code>/aq encounter clear [quest]</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>End fights and remove their monsters</td></tr>
+    <tr><td><code>/aq encounter spot|setspot|clearspot &lt;poi&gt;</code></td><td><span class="cmdlabel cl-staff">Staff</span></td><td>See or set where a place's boss rises</td></tr>
+  </table></div>
+  <p class="seealso">Other staff permissions: <code>afterlifequests.bypass</code> lets someone build freely inside protected places.</p>
+</article>
+
+<!-- ============================================================ SPOILERS -->
+<article id="spoilers" data-title="About spoilers">
+  <h1>About spoilers</h1>
+  <p class="lede-from">From Afterlife Story Wiki · what this wiki leaves out on purpose</p>
+  <p>The story is better if you find it out yourself, so this wiki sticks to how things work and where to go.</p>
+  <ul>
+    <li><b>Boss names</b> are hidden. In the quest list they show as “Chapter boss” with a <i>Show name</i> button if you really want to know.</li>
+    <li><b>Chapters 17 and 18</b> are sealed: their quests are listed only as “Sealed quest”.</li>
+    <li><b>After-story quests</b> and the stops on the last journey are sealed too.</li>
+    <li><b>Quest hooks</b> are just the opening line: the reason someone asks for help, never how it turns out.</li>
+    <li><b>Lore tomes</b> beyond the first few aren't named.</li>
+  </ul>
+  <p>If you spot a spoiler anywhere on the wiki, tell staff and it'll come out.</p>
+</article>
+
+<!-- ============================================================ FAQ -->
+<article id="faq" data-title="Frequently asked questions">
+  <h1>Frequently asked questions</h1>
+  <p class="lede-from">From Afterlife Story Wiki · quick answers</p>
+  <dl class="faq">
+    <dt>How do I start the story?</dt>
+    <dd>Just join. The first quest starts on its own at the Plaza. If you're lost, type <code>/story</code>.</dd>
+    <dt>How do I find the next quest?</dt>
+    <dd>Follow the boss bar. With no active quest, it points to the next quest giver. NPCs with something for you have green sparkles overhead. New chapters start on their own.</dd>
+    <dt>How many quests can I have at once?</dt>
+    <dd>Five. Use <code>/story abandon &lt;id&gt;</code> to drop one.</dd>
+    <dt>I declined a quest by accident.</dt>
+    <dd>Talk to the NPC again and they'll offer it again.</dd>
+    <dt>Someone else killed the boss. Do I still get it?</dt>
+    <dd>If you were on that step and nearby (within 48 blocks, inside the place, or you hit the boss), yes. If you weren't there, the boss rises again for you when you arrive.</dd>
+    <dt>The boss died in lava and I got nothing.</dt>
+    <dd>Bosses only count when a player kills them. It rises again after 30 seconds.</dd>
+    <dt>Why can't I break blocks at a story place?</dt>
+    <dd>Story places are protected. You can only break or place what your current quest asks for, plus torches, ladders and scaffolding. See <a href="#protection">Protected places</a>.</dd>
+    <dt>The place I was at just rebuilt itself.</dt>
+    <dd>That's a reset. It repairs damage, regrows ores and refills chests, at most once every 10 minutes, and never while someone is inside.</dd>
+    <dt>I lost a lore tome.</dt>
+    <dd>Type <code>/tomes</code> (or <code>/lore</code>) and get a new copy.</dd>
+    <dt>Can I skip a chapter?</dt>
+    <dd>No. Each chapter opens when you finish the main quests of the one before. Side stories and wayside quests are optional.</dd>
+    <dt>How do I hide the boss bar?</dt>
+    <dd><code>/story tracker</code> toggles it, or <code>/story hide</code> and <code>/story show</code>.</dd>
+    <dt>The scroll is a plain dark box, not parchment.</dt>
+    <dd>You declined the server resource pack. Everything still works. Rejoin and accept the pack for the parchment look.</dd>
+    <dt>When do dailies reset?</dt>
+    <dd>24 hours after you finish them, not at a fixed time. Weeklies are 7 days.</dd>
+    <dt>Do I need to accept milestones?</dt>
+    <dd>No. They run in the background from the moment you join.</dd>
+  </dl>
+</article>
+
+<p class="foot">Afterlife Story Wiki · Afterlife SMP · The Fading (story plugin 1.16.3) · Made by Seven. Rewards reflect the server's default configuration and may differ if staff have changed them.</p>
+</main>
+</div>
+
+<script>
+var DATA={"chapters":[{"id":"ch01_welcome","num":1,"grp":"story","name":"Chapter 1: Welcome to the Afterlife","short":"Welcome to the Afterlife","desc":"You've arrived somewhere that is dying. Meet the last townsfolk and find your feet.","money":2250,"xp":150,"items":["Golden Apple ×2"],"act":1},{"id":"ch02_neighbors","num":2,"grp":"story","name":"Chapter 2: Neighbors","short":"Neighbors","desc":"Life in a Plaza that is fading. Hold the town together, one soul at a time.","money":4500,"xp":300,"items":["Diamond ×2"],"act":1},{"id":"ch03_copperbrook","num":3,"grp":"story","name":"Chapter 3: Copperbrook Mine","short":"Copperbrook Mine","desc":"A mine the dark is swallowing, one tunnel at a time.","money":6750,"xp":450,"items":["Diamond ×2"],"act":1},{"id":"ch04_whispering_woods","num":4,"grp":"story","name":"Chapter 4: The Whispering Woods","short":"The Whispering Woods","desc":"Ancient trees going grey, and something prowling among them.","money":9000,"xp":600,"items":["Diamond ×3"],"act":1},{"id":"ch05_lantern_tower","num":5,"grp":"story","name":"Chapter 5: The Lantern Tower","short":"The Lantern Tower","desc":"A tower of failing lanterns, a frightened professor, and the truth about the monsters.","money":11250,"xp":750,"items":["Diamond ×3"],"act":1},{"id":"ch06_harbor","num":6,"grp":"story","name":"Chapter 6: Harbor Days","short":"Harbor Days","desc":"Salt air, an emptying dock, and a captain who can take you anywhere.","money":13500,"xp":900,"items":["Diamond ×4"],"act":1},{"id":"ch07_frostfang","num":7,"grp":"story","name":"Chapter 7: Frostfang Peaks","short":"Frostfang Peaks","desc":"Frozen peaks, a half-empty lodge, and something sleeping in the ice.","money":15750,"xp":1050,"items":["Diamond ×4"],"act":2},{"id":"ch08_sunken_chapel","num":8,"grp":"story","name":"Chapter 8: The Sunken Chapel","short":"The Sunken Chapel","desc":"A chapel the sea swallowed and a bell that tolls for the faded.","money":18000,"xp":1200,"items":["Heart of the Sea"],"act":2},{"id":"ch09_emberforge","num":9,"grp":"story","name":"Chapter 9: The Emberforge","short":"The Emberforge","desc":"A forge in a volcano, and a fire that is going cold.","money":20250,"xp":1350,"items":["Netherite Scrap ×2"],"act":2},{"id":"ch10_bonewaste","num":10,"grp":"story","name":"Chapter 10: Sands of Bonewaste","short":"Sands of Bonewaste","desc":"Dunes of bone, and a sealed tomb nobody dares to open.","money":22500,"xp":1500,"items":["Diamond ×5"],"act":2},{"id":"ch11_gloomwood","num":11,"grp":"story","name":"Chapter 11: Gloomwood Swamp","short":"Gloomwood Swamp","desc":"Fog, frogs, and a witch who knows exactly what is coming.","money":24750,"xp":1650,"items":["Diamond ×5"],"act":2},{"id":"ch12_skyreach","num":12,"grp":"story","name":"Chapter 12: Skyreach Observatory","short":"Skyreach Observatory","desc":"A tower above the clouds, and the stars going out.","money":27000,"xp":1800,"items":["Netherite Scrap ×2"],"act":2},{"id":"ch13_tremors","num":13,"grp":"story","name":"Chapter 13: Strange Tremors","short":"Strange Tremors","desc":"The world is tearing open. The monsters reach the Plaza.","money":29250,"xp":1950,"items":["Diamond ×6"],"act":3},{"id":"ch14_crystal_caverns","num":14,"grp":"story","name":"Chapter 14: Crystal Caverns","short":"Crystal Caverns","desc":"Caves that scream as their light is taken.","money":31500,"xp":2100,"items":["Diamond ×6"],"act":3},{"id":"ch15_redcloak","num":15,"grp":"story","name":"Chapter 15: The Redcloak Hideout","short":"The Redcloak Hideout","desc":"Bandits, ravagers, and a captain who takes orders from someone.","money":33750,"xp":2250,"items":["Totem of Undying"],"act":3},{"id":"ch16_nether_gate","num":16,"grp":"story","name":"Chapter 16: The Nether Gate","short":"The Nether Gate","desc":"Through the fire, into the hot dark under the world.","money":36000,"xp":2400,"items":["Netherite Scrap ×4"],"act":3},{"id":"ch17_hollow_keep","num":17,"grp":"story","name":"Chapter 17: The Hollow Keep","short":"The Hollow Keep","desc":"Sealed. The details unlock when you get there.","money":38250,"xp":2550,"items":["Netherite Ingot"],"act":3},{"id":"ch18_friend_in_the_dark","num":18,"grp":"story","name":"Chapter 18: The Last Light","short":"The Last Light","desc":"The final chapter. Sealed until you get there.","money":60000,"xp":3000,"items":["Sealed"],"act":3},{"id":"milestones","num":null,"grp":"milestone","name":"Milestones","short":"Milestones","desc":"Big goals every survivor works toward. Gear, dimensions, bosses and more.","money":75000,"xp":0,"items":["Milestone Star"],"act":0},{"id":"side_stories","num":null,"grp":"side","name":"Side Stories","short":"Side Stories","desc":"Optional quests from friends all over the Afterlife.","money":0,"xp":0,"items":[],"act":0},{"id":"wayside_stops","num":null,"grp":"wayside","name":"Wayside Stops","short":"Wayside Stops","desc":"Friends who live along the long roads between the story places.","money":0,"xp":0,"items":[],"act":0}],"quests":[{"id":"welcome_arrival","c":"ch01_welcome","g":"story","n":"The Last Arrival","main":true,"rep":false,"cd":"","tags":["Talking"],"$":450,"xp":80,"items":["Bread ×16","Torch ×16"],"hook":"You wake at the edge of a half-dark Plaza. Someone is waiting to greet you.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":1},{"id":"welcome_tour","c":"ch01_welcome","g":"story","n":"The Grand Tour","main":true,"rep":false,"cd":"","tags":["Talking"],"$":450,"xp":80,"items":["Cooked Beef ×8"],"hook":"Come meet the others. Here, friends are what keep you from fading.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["The Last Arrival"],"boss":false,"stages":1},{"id":"welcome_first_tools","c":"ch01_welcome","g":"story","n":"Tools of the Trade","main":true,"rep":false,"cd":"","tags":["Mining","Crafting"],"$":450,"xp":80,"items":["Iron Ingot ×8"],"hook":"My forge is cold more often than not now. Let's see you make your own gear.","giver":"Greta","where":"The Afterlife Plaza","start":"From Greta","req":["The Grand Tour"],"boss":false,"stages":2},{"id":"welcome_home","c":"ch01_welcome","g":"story","n":"A Place to Call Home","main":true,"rep":false,"cd":"","tags":["Crafting","Building"],"$":450,"xp":80,"items":["Flower Pot ×2","Lantern ×4"],"hook":"Every soul needs a lit corner of their own. The dark can't take what's lit.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["Tools of the Trade"],"boss":false,"stages":1},{"id":"welcome_breakfast","c":"ch01_welcome","g":"story","n":"Breakfast for the Bakery","main":true,"rep":false,"cd":"","tags":["Gathering","Delivery"],"$":450,"xp":80,"items":["Cake","Bread ×16"],"hook":"Half the town has stopped eating. Stopped caring. A warm meal pulls people back.","giver":"Bram","where":"The Afterlife Plaza","start":"From Bram","req":["A Place to Call Home"],"boss":false,"stages":2},{"id":"welcome_first_night","c":"ch01_welcome","g":"story","n":"The First Night","main":true,"rep":false,"cd":"","tags":["Combat"],"$":660,"xp":120,"items":["Shield"],"hook":"The night belongs to the monsters now. It didn't always.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["Breakfast for the Bakery"],"boss":false,"stages":2},{"id":"welcome_library_card","c":"ch01_welcome","g":"story","n":"A Library Card","main":true,"rep":false,"cd":"","tags":["Gathering","Crafting","Delivery"],"$":450,"xp":80,"items":["Library Card"],"hook":"Pages are going blank on their own. Names, maps, whole stories. Help me copy what's left.","giver":"Tomas","where":"The Afterlife Plaza","start":"From Tomas","req":["The First Night"],"boss":false,"stages":2},{"id":"welcome_garden","c":"ch01_welcome","g":"story","n":"The Plaza Garden","main":true,"rep":false,"cd":"","tags":["Building"],"$":450,"xp":80,"items":["Bone Meal ×32"],"hook":"Flowers wilt the moment the light dims. Plant them anyway. It shows the dark we're still here.","giver":"Grandma Fern","where":"The Afterlife Plaza","start":"From Grandma Fern","req":["A Library Card"],"boss":false,"stages":1},{"id":"welcome_greta_order","c":"ch01_welcome","g":"story","n":"An Order for Greta","main":true,"rep":false,"cd":"","tags":["Gathering","Delivery"],"$":660,"xp":120,"items":["Greta's Blade"],"hook":"If the monsters ever reach the Plaza, we'll need real steel. Bring me iron and coal.","giver":"Greta","where":"The Afterlife Plaza","start":"From Greta","req":["The Plaza Garden"],"boss":false,"stages":2},{"id":"welcome_new_friend","c":"ch01_welcome","g":"story","n":"A Friend Indeed","main":true,"rep":false,"cd":"","tags":["Delivery"],"$":900,"xp":160,"items":[],"hook":"We used to hold a feast for every new arrival. We stopped when nobody came. Let's hold one for you.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["An Order for Greta"],"boss":false,"stages":1},{"id":"nb_market_day","c":"ch02_neighbors","g":"story","n":"Market Day","main":true,"rep":false,"cd":"","tags":["Gathering"],"$":900,"xp":160,"items":[],"hook":"The first market day in ages. Help stock the stalls.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"nb_lost_cat","c":"ch02_neighbors","g":"story","n":"Where's Whiskers?","main":true,"rep":false,"cd":"","tags":["Animals"],"$":900,"xp":160,"items":["Cod ×8"],"hook":"My cat wandered past the lanterns last night. Animals fade too, you know. Find her before she does.","giver":"Grandma Fern","where":"The Afterlife Plaza","start":"From Grandma Fern","req":["Market Day"],"boss":false,"stages":2},{"id":"nb_lamp_lighter","c":"ch02_neighbors","g":"story","n":"Lamplighter","main":true,"rep":false,"cd":"","tags":["Crafting","Building"],"$":900,"xp":160,"items":[],"hook":"Lanterns borrow light from the Hearthfire. Every one we hang pushes the dark back a little.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["Where's Whiskers?"],"boss":false,"stages":1},{"id":"nb_book_club","c":"ch02_neighbors","g":"story","n":"Book Club","main":true,"rep":false,"cd":"","tags":["Crafting","Delivery"],"$":900,"xp":160,"items":["Experience Bottle ×8"],"hook":"Write something. Anything. A memory, a name. Written things fade slower than people.","giver":"Tomas","where":"The Afterlife Plaza","start":"From Tomas","req":["Lamplighter"],"boss":false,"stages":1},{"id":"nb_fishing_buddy","c":"ch02_neighbors","g":"story","n":"A Fishing Buddy","main":true,"rep":false,"cd":"","tags":["Fishing","Delivery"],"$":900,"xp":160,"items":[],"hook":"Nobody should do anything alone here. Not even fishing. Bring a friend, then cook what you catch.","giver":"Bram","where":"The Afterlife Plaza","start":"From Bram","req":["Book Club"],"boss":false,"stages":2},{"id":"nb_rooftop_repair","c":"ch02_neighbors","g":"story","n":"Rooftop Repairs","main":true,"rep":false,"cd":"","tags":["Crafting","Building"],"$":900,"xp":160,"items":[],"hook":"The roofs are rotting on the empty houses. Patch them. Someone might come home.","giver":"Greta","where":"The Afterlife Plaza","start":"From Greta","req":["A Fishing Buddy"],"boss":false,"stages":2},{"id":"nb_pest_control","c":"ch02_neighbors","g":"story","n":"Pest Control","main":true,"rep":false,"cd":"","tags":["Combat","Delivery"],"$":1170,"xp":208,"items":[],"hook":"Spiders are coming up from the cellars. They never used to come this close to the light.","giver":"Grandma Fern","where":"The Afterlife Plaza","start":"From Grandma Fern","req":["Rooftop Repairs"],"boss":false,"stages":2},{"id":"nb_festival_prep","c":"ch02_neighbors","g":"story","n":"Festival Preparations","main":true,"rep":false,"cd":"","tags":["Crafting","Building"],"$":900,"xp":160,"items":[],"hook":"The Gathering Festival. We haven't held one in years. If we light up the whole Plaza, maybe the Hearthfire remembers how to burn.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["Pest Control"],"boss":false,"stages":2},{"id":"nb_festival","c":"ch02_neighbors","g":"story","n":"The Gathering Festival","main":true,"rep":false,"cd":"","tags":["Delivery"],"$":1800,"xp":320,"items":["Firework Rocket ×32"],"hook":"It's festival day. Grab a cake. Tonight we remember everyone, the ones still here and the ones we lost.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["Festival Preparations"],"boss":false,"stages":2},{"id":"cb_dusty_pete","c":"ch03_copperbrook","g":"story","n":"Down to Copperbrook","main":true,"rep":false,"cd":"","tags":["Travel"],"$":1350,"xp":240,"items":[],"hook":"Head out to Copperbrook Mine and meet the miner who stayed behind.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"cb_copper_rush","c":"ch03_copperbrook","g":"story","n":"Copper Rush","main":true,"rep":false,"cd":"","tags":["Mining","Delivery"],"$":1350,"xp":240,"items":[],"hook":"Copper holds light, old miners say. We'll need a lot of it.","giver":"Dusty Pete","where":"Copperbrook Mine","start":"From Dusty Pete","req":["Down to Copperbrook"],"boss":false,"stages":2},{"id":"cb_light_tunnels","c":"ch03_copperbrook","g":"story","n":"Lighting the Tunnels","main":true,"rep":false,"cd":"","tags":["Building","Combat"],"$":1350,"xp":240,"items":[],"hook":"Light every corner. Where the torches die out, that's where the dark has got in.","giver":"Dusty Pete","where":"Copperbrook Mine","start":"From Dusty Pete","req":["Copper Rush"],"boss":false,"stages":1},{"id":"cb_cart_tracks","c":"ch03_copperbrook","g":"story","n":"Cart Tracks","main":true,"rep":false,"cd":"","tags":["Crafting","Building"],"$":1350,"xp":240,"items":[],"hook":"The cart line is the only way to get people out fast. Help me lay new track.","giver":"Dusty Pete","where":"Copperbrook Mine","start":"From Dusty Pete","req":["Lighting the Tunnels"],"boss":false,"stages":1},{"id":"cb_lost_canary","c":"ch03_copperbrook","g":"story","n":"The Lost Canary","main":true,"rep":false,"cd":"","tags":["Exploring","Delivery"],"$":1350,"xp":240,"items":[],"hook":"My canary, Penny, flew into the shafts. Canaries go quiet before the dark comes. I need her back.","giver":"Dusty Pete","where":"Copperbrook Mine","start":"From Dusty Pete","req":["Cart Tracks"],"boss":false,"stages":2},{"id":"cb_gem_vein","c":"ch03_copperbrook","g":"story","n":"A Gleam in the Rock","main":true,"rep":false,"cd":"","tags":["Mining"],"$":1740,"xp":312,"items":[],"hook":"Something's glittering in the deep rock, somewhere the dark can't reach. Go take a look.","giver":"Dusty Pete","where":"Copperbrook Mine","start":"From Dusty Pete","req":["The Lost Canary"],"boss":false,"stages":1},{"id":"cb_spider_nest","c":"ch03_copperbrook","g":"story","n":"The Spider Nest","main":true,"rep":false,"cd":"","tags":["Combat","Mining"],"$":1740,"xp":312,"items":[],"hook":"Tunnel four is choked with webs. My old foreman went in there. Be careful what you find.","giver":"Dusty Pete","where":"Copperbrook Mine","start":"From Dusty Pete","req":["A Gleam in the Rock"],"boss":false,"stages":1},{"id":"","c":"ch03_copperbrook","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":4050,"xp":720,"items":["An Ember","A keepsake item"],"hook":"Something huge waits at the end of the deep tunnel.","giver":"Dusty Pete","where":"Copperbrook Mine","start":"From Dusty Pete","req":["The Spider Nest"],"boss":true,"stages":2,"bn":"Rustjaw","bid":"cb_rustjaw"},{"id":"cb_mine_contract","c":"ch03_copperbrook","g":"story","n":"Copperbrook Contract (Repeatable)","main":false,"rep":true,"cd":"Every 12 hours","tags":["Mining"],"$":1500,"xp":150,"items":[],"hook":"Same as always. Fill the carts, get paid.","giver":"Dusty Pete","where":"Copperbrook Mine","start":"From Dusty Pete","req":["Copper Rush"],"boss":false,"stages":1},{"id":"ww_rangers_lodge","c":"ch04_whispering_woods","g":"story","n":"The Rangers' Lodge","main":true,"rep":false,"cd":"","tags":["Travel"],"$":1800,"xp":320,"items":[],"hook":"Find the Rangers' Lodge deep in the Whispering Woods.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"ww_trail_markers","c":"ch04_whispering_woods","g":"story","n":"Trail Markers","main":true,"rep":false,"cd":"","tags":["Crafting","Building"],"$":1800,"xp":320,"items":[],"hook":"People walk into these woods and forget the way out. Forget their own names, sometimes. Mark the trails.","giver":"Ranger Wren","where":"Ranger's Lodge","start":"From Ranger Wren","req":["The Rangers' Lodge"],"boss":false,"stages":1},{"id":"ww_wolf_pack","c":"ch04_whispering_woods","g":"story","n":"The Wolf Pack","main":true,"rep":false,"cd":"","tags":["Animals"],"$":1800,"xp":320,"items":["Bone ×16"],"hook":"Not every creature here has faded. Some just need someone to hold on to.","giver":"Ranger Wren","where":"Ranger's Lodge","start":"From Ranger Wren","req":["Trail Markers"],"boss":false,"stages":2},{"id":"ww_poachers","c":"ch04_whispering_woods","g":"story","n":"The Night Prowlers","main":true,"rep":false,"cd":"","tags":["Combat"],"$":2340,"xp":416,"items":[],"hook":"Every night more of them come out of the deep woods. Some still wear ranger cloaks.","giver":"Ranger Wren","where":"Ranger's Lodge","start":"From Ranger Wren","req":["The Wolf Pack"],"boss":false,"stages":1},{"id":"ww_seed_bank","c":"ch04_whispering_woods","g":"story","n":"The Seed Bank","main":true,"rep":false,"cd":"","tags":["Gathering"],"$":1800,"xp":320,"items":[],"hook":"Fern wants a seed bank, in case the gardens die. The woods still have seeds, for now.","giver":"Ranger Wren","where":"Ranger's Lodge","start":"From Ranger Wren","req":["The Night Prowlers"],"boss":false,"stages":2},{"id":"ww_honey","c":"ch04_whispering_woods","g":"story","n":"Sweet as Honey","main":true,"rep":false,"cd":"","tags":["Gathering","Delivery"],"$":1800,"xp":320,"items":[],"hook":"Bram's been begging for honey. Mind the bees, they're touchy.","giver":"Ranger Wren","where":"Ranger's Lodge","start":"From Ranger Wren","req":["The Seed Bank"],"boss":false,"stages":2},{"id":"ww_replant","c":"ch04_whispering_woods","g":"story","n":"Regrowing the Grove","main":true,"rep":false,"cd":"","tags":["Building"],"$":1800,"xp":320,"items":[],"hook":"Where the grey spreads, the trees die. Plant new ones before the hole gets bigger.","giver":"Ranger Wren","where":"Ranger's Lodge","start":"From Ranger Wren","req":["Sweet as Honey"],"boss":false,"stages":1},{"id":"","c":"ch04_whispering_woods","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Exploring","Boss"],"$":5400,"xp":960,"items":["An Ember","A keepsake item"],"hook":"Something is tearing up the woods. Track it down.","giver":"Ranger Wren","where":"Ranger's Lodge","start":"From Ranger Wren","req":["Regrowing the Grove"],"boss":true,"stages":3,"bn":"Thornback","bid":"ww_thornback"},{"id":"lt_the_tower","c":"ch05_lantern_tower","g":"story","n":"The Lantern Tower","main":true,"rep":false,"cd":"","tags":["Travel"],"$":2250,"xp":400,"items":[],"hook":"Seek out Professor Quill at the tower of failing lanterns.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"lt_tidy_up","c":"ch05_lantern_tower","g":"story","n":"A Messy Wizard","main":true,"rep":false,"cd":"","tags":["Exploring","Combat"],"$":2250,"xp":400,"items":[],"hook":"Before science, cleaning. My apprentice faded last spring, and the books haven't forgiven me.","giver":"Professor Quill","where":"The Lantern Tower","start":"From Professor Quill","req":["The Lantern Tower"],"boss":false,"stages":1},{"id":"lt_lantern_oil","c":"ch05_lantern_tower","g":"story","n":"Lantern Light","main":true,"rep":false,"cd":"","tags":["Gathering","Crafting","Building"],"$":2250,"xp":400,"items":[],"hook":"These lanterns were lit from the Hearthfire itself. They burn lower every week.","giver":"Professor Quill","where":"The Lantern Tower","start":"From Professor Quill","req":["A Messy Wizard"],"boss":false,"stages":2},{"id":"lt_enchanting_101","c":"ch05_lantern_tower","g":"story","n":"Enchanting 101","main":true,"rep":false,"cd":"","tags":["Crafting","Enchanting"],"$":2250,"xp":400,"items":["Lapis Lazuli ×32"],"hook":"Every adventurer should know a little magic. Let's start simple.","giver":"Professor Quill","where":"The Lantern Tower","start":"From Professor Quill","req":["Lantern Light"],"boss":false,"stages":1},{"id":"lt_specimens","c":"ch05_lantern_tower","g":"story","n":"Monster Specimens","main":true,"rep":false,"cd":"","tags":["Gathering"],"$":2250,"xp":400,"items":[],"hook":"To understand monsters, we need bits of monsters. Don't ask how many.","giver":"Professor Quill","where":"The Lantern Tower","start":"From Professor Quill","req":["Enchanting 101"],"boss":false,"stages":2},{"id":"lt_star_reading","c":"ch05_lantern_tower","g":"story","n":"Reading the Stars","main":true,"rep":false,"cd":"","tags":["Crafting","Mining","Exploring"],"$":2250,"xp":400,"items":[],"hook":"The stars are going out one by one. Help me chart which ones.","giver":"Professor Quill","where":"The Lantern Tower","start":"From Professor Quill","req":["Monster Specimens"],"boss":false,"stages":2},{"id":"lt_potion_class","c":"ch05_lantern_tower","g":"story","n":"Potion Class","main":true,"rep":false,"cd":"","tags":["Crafting","Delivery"],"$":2250,"xp":400,"items":["Blaze Powder ×8"],"hook":"Potions! Nothing explodes. Usually.","giver":"Professor Quill","where":"The Lantern Tower","start":"From Professor Quill","req":["Reading the Stars"],"boss":false,"stages":1},{"id":"","c":"ch05_lantern_tower","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss","Combat"],"$":6750,"xp":1200,"items":["An Ember","A keepsake item"],"hook":"The tower's ink has a mind of its own, and it's angry.","giver":"Professor Quill","where":"The Lantern Tower","start":"From Professor Quill","req":["Potion Class"],"boss":true,"stages":2,"bn":"The Inkwraith","bid":"lt_inkwraith"},{"id":"hb_saltmeadow","c":"ch06_harbor","g":"story","n":"Saltmeadow Harbor","main":true,"rep":false,"cd":"","tags":["Travel"],"$":2700,"xp":480,"items":[],"hook":"Make your way to the coast and meet Captain Coral.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"hb_nets","c":"ch06_harbor","g":"story","n":"Mending Nets","main":true,"rep":false,"cd":"","tags":["Gathering","Fishing"],"$":2700,"xp":480,"items":[],"hook":"Spiders ate my nets. Again. Bring string and test the new ones.","giver":"Captain Coral","where":"Saltmeadow Harbor","start":"From Captain Coral","req":["Saltmeadow Harbor"],"boss":false,"stages":2},{"id":"hb_dock_repair","c":"ch06_harbor","g":"story","n":"Dock Repairs","main":true,"rep":false,"cd":"","tags":["Building"],"$":2700,"xp":480,"items":[],"hook":"A storm knocked out half the pier. Grab a hammer.","giver":"Captain Coral","where":"Saltmeadow Harbor","start":"From Captain Coral","req":["Mending Nets"],"boss":false,"stages":1},{"id":"hb_drowned_raid","c":"ch06_harbor","g":"story","n":"Drowned at the Docks","main":true,"rep":false,"cd":"","tags":["Combat"],"$":3510,"xp":624,"items":[],"hook":"The drowned crawl out of the bay at night. They're sailors who never made it home.","giver":"Captain Coral","where":"Saltmeadow Harbor","start":"From Captain Coral","req":["Dock Repairs"],"boss":false,"stages":1},{"id":"hb_lighthouse","c":"ch06_harbor","g":"story","n":"Keep the Light On","main":true,"rep":false,"cd":"","tags":["Gathering","Crafting","Building"],"$":2700,"xp":480,"items":[],"hook":"The lighthouse is how lost souls find their way back. It's barely flickering. Make it blaze.","giver":"Captain Coral","where":"Saltmeadow Harbor","start":"From Captain Coral","req":["Drowned at the Docks"],"boss":false,"stages":2},{"id":"hb_treasure_map","c":"ch06_harbor","g":"story","n":"X Marks the Spot","main":true,"rep":false,"cd":"","tags":["Mining","Gathering"],"$":4050,"xp":720,"items":[],"hook":"Found an old map in a bottle. Buried treasure, if you believe it.","giver":"Captain Coral","where":"Saltmeadow Harbor","start":"From Captain Coral","req":["Keep the Light On"],"boss":false,"stages":2},{"id":"hb_turtle_beach","c":"ch06_harbor","g":"story","n":"Turtle Beach","main":true,"rep":false,"cd":"","tags":["Combat","Animals"],"$":2700,"xp":480,"items":["Shell of Friendship"],"hook":"The turtles nest by the harbor. Zombies love stomping eggs. Monsters.","giver":"Captain Coral","where":"Saltmeadow Harbor","start":"From Captain Coral","req":["X Marks the Spot"],"boss":false,"stages":1},{"id":"","c":"ch06_harbor","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":8100,"xp":1440,"items":["An Ember","A keepsake item"],"hook":"Something big lives out in the bay. Coral wants it gone.","giver":"Captain Coral","where":"Saltmeadow Harbor","start":"From Captain Coral","req":["Turtle Beach"],"boss":true,"stages":2,"bn":"Old Gnasher","bid":"hb_old_gnasher"},{"id":"hb_daily_catch","c":"ch06_harbor","g":"story","n":"Daily Catch (Daily)","main":false,"rep":true,"cd":"Daily","tags":["Fishing","Delivery"],"$":1800,"xp":150,"items":[],"hook":"The market wants fish. You want coin. Simple.","giver":"Captain Coral","where":"Saltmeadow Harbor","start":"From Captain Coral","req":["Mending Nets"],"boss":false,"stages":2},{"id":"ff_arrival","c":"ch07_frostfang","g":"story","n":"The Frozen North","main":true,"rep":false,"cd":"","tags":["Travel"],"$":3150,"xp":560,"items":[],"hook":"Head north into the snow, to a lodge that is half empty.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"ff_firewood","c":"ch07_frostfang","g":"story","n":"Firewood","main":true,"rep":false,"cd":"","tags":["Mining","Delivery"],"$":3150,"xp":560,"items":[],"hook":"The fire is the only thing keeping the last of us together. It needs wood. And charcoal.","giver":"Bjorn","where":"Frostfang Lodge","start":"From Bjorn","req":["The Frozen North"],"boss":false,"stages":2},{"id":"ff_cocoa","c":"ch07_frostfang","g":"story","n":"Hot Cocoa Run","main":true,"rep":false,"cd":"","tags":["Gathering"],"$":3150,"xp":560,"items":[],"hook":"We're out of cocoa. Laugh if you like. When people stop enjoying small things, that's when they start to fade.","giver":"Bjorn","where":"Frostfang Lodge","start":"From Bjorn","req":["Firewood"],"boss":false,"stages":1},{"id":"ff_strays","c":"ch07_frostfang","g":"story","n":"Strays on the Slopes","main":true,"rep":false,"cd":"","tags":["Combat"],"$":4080,"xp":728,"items":[],"hook":"Strays haunt the slopes. They wear our old climbing gear.","giver":"Bjorn","where":"Frostfang Lodge","start":"From Bjorn","req":["Hot Cocoa Run"],"boss":false,"stages":1},{"id":"ff_ice_mine","c":"ch07_frostfang","g":"story","n":"The Ice Mine","main":true,"rep":false,"cd":"","tags":["Travel","Mining"],"$":3150,"xp":560,"items":[],"hook":"The ice mine is where people go when they want to forget. Bring back ice, and anyone you find.","giver":"Bjorn","where":"Frostfang Lodge","start":"From Bjorn","req":["Strays on the Slopes"],"boss":false,"stages":2},{"id":"ff_goat_herd","c":"ch07_frostfang","g":"story","n":"The Goat Herd","main":true,"rep":false,"cd":"","tags":["Animals","Gathering"],"$":3150,"xp":560,"items":[],"hook":"Our goats scattered when the dark came down the mountain. Grow the herd back.","giver":"Bjorn","where":"Frostfang Lodge","start":"From Bjorn","req":["The Ice Mine"],"boss":false,"stages":2},{"id":"ff_polar_rescue","c":"ch07_frostfang","g":"story","n":"A Bear Necessity","main":true,"rep":false,"cd":"","tags":["Delivery","Combat"],"$":3150,"xp":560,"items":[],"hook":"The bears are frightened. Monsters took their den. Feed them, then free it.","giver":"Bjorn","where":"Frostfang Lodge","start":"From Bjorn","req":["The Goat Herd"],"boss":false,"stages":1},{"id":"ff_snow_lodge","c":"ch07_frostfang","g":"story","n":"Lodge Expansion","main":true,"rep":false,"cd":"","tags":["Building","Crafting"],"$":3150,"xp":560,"items":[],"hook":"If we can bring people back, they'll need beds. Help me add a wing. Hope needs somewhere to sleep.","giver":"Bjorn","where":"Frostfang Lodge","start":"From Bjorn","req":["A Bear Necessity"],"boss":false,"stages":1},{"id":"","c":"ch07_frostfang","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Travel","Boss"],"$":9450,"xp":1680,"items":["An Ember","A keepsake item"],"hook":"Something sleeps deep in the ice mine.","giver":"Bjorn","where":"Frostfang Lodge","start":"From Bjorn","req":["Lodge Expansion"],"boss":true,"stages":3,"bn":"Rimefang","bid":"ff_rimefang"},{"id":"sc_arrival","c":"ch08_sunken_chapel","g":"story","n":"Bells Under the Water","main":true,"rep":false,"cd":"","tags":["Travel"],"$":3600,"xp":640,"items":[],"hook":"Sail to the shore where a chapel lies under the waves.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"sc_shore_shrine","c":"ch08_sunken_chapel","g":"story","n":"The Shore Shrine","main":true,"rep":false,"cd":"","tags":["Crafting","Building"],"$":3600,"xp":640,"items":[],"hook":"We hold a vigil on the shore every evening so they know someone still remembers. Will you light the candles?","giver":"Sister Vael","where":"The Sunken Chapel","start":"From Sister Vael","req":["Bells Under the Water"],"boss":false,"stages":1},{"id":"sc_breathing","c":"ch08_sunken_chapel","g":"story","n":"Deep Breath","main":true,"rep":false,"cd":"","tags":["Crafting","Delivery"],"$":3600,"xp":640,"items":["Potion"],"hook":"To go below you'll need to breathe. The drowned don't anymore.","giver":"Sister Vael","where":"The Sunken Chapel","start":"From Sister Vael","req":["The Shore Shrine"],"boss":false,"stages":1},{"id":"sc_drowned","c":"ch08_sunken_chapel","g":"story","n":"The Drowned Congregation","main":true,"rep":false,"cd":"","tags":["Combat"],"$":4680,"xp":832,"items":[],"hook":"The drowned still sit in the old pews, waiting for a sermon. Set them free.","giver":"Sister Vael","where":"The Sunken Chapel","start":"From Sister Vael","req":["Deep Breath"],"boss":false,"stages":1},{"id":"sc_ring_bell","c":"ch08_sunken_chapel","g":"story","n":"Ring the Bell","main":true,"rep":false,"cd":"","tags":["Exploring"],"$":3600,"xp":640,"items":[],"hook":"If someone rang the bell at noon, for the living instead of the lost... maybe it would mean something again.","giver":"Sister Vael","where":"The Sunken Chapel","start":"From Sister Vael","req":["The Drowned Congregation"],"boss":false,"stages":2},{"id":"sc_relics","c":"ch08_sunken_chapel","g":"story","n":"Chapel Relics","main":true,"rep":false,"cd":"","tags":["Exploring","Gathering"],"$":3600,"xp":640,"items":[],"hook":"Our hymn books are down there, with the names of everyone who sang from them.","giver":"Sister Vael","where":"The Sunken Chapel","start":"From Sister Vael","req":["Ring the Bell"],"boss":false,"stages":1},{"id":"sc_coral_garden","c":"ch08_sunken_chapel","g":"story","n":"The Coral Garden","main":true,"rep":false,"cd":"","tags":["Building"],"$":3600,"xp":640,"items":[],"hook":"Let's make the chapel beautiful again, so the dead have somewhere good to rest.","giver":"Sister Vael","where":"The Sunken Chapel","start":"From Sister Vael","req":["Chapel Relics"],"boss":false,"stages":1},{"id":"sc_vigil","c":"ch08_sunken_chapel","g":"story","n":"The Vigil Feast","main":true,"rep":false,"cd":"","tags":["Delivery"],"$":3600,"xp":640,"items":[],"hook":"Every vigil ends with a feast. Eating together is how we stay ourselves.","giver":"Sister Vael","where":"The Sunken Chapel","start":"From Sister Vael","req":["The Coral Garden"],"boss":false,"stages":1},{"id":"","c":"ch08_sunken_chapel","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":10800,"xp":1920,"items":["An Ember","A keepsake item"],"hook":"Something rules the drowned from the flooded nave.","giver":"Sister Vael","where":"The Sunken Chapel","start":"From Sister Vael","req":["The Vigil Feast"],"boss":true,"stages":2,"bn":"The Drowned Priest","bid":"sc_drowned_priest"},{"id":"ef_arrival","c":"ch09_emberforge","g":"story","n":"Heat of the Mountain","main":true,"rep":false,"cd":"","tags":["Travel"],"$":4050,"xp":720,"items":[],"hook":"Climb to the forge built inside a volcano.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"ef_fuel","c":"ch09_emberforge","g":"story","n":"Feed the Forge","main":true,"rep":false,"cd":"","tags":["Crafting","Delivery"],"$":4050,"xp":720,"items":[],"hook":"The great forge has to burn. If it goes out, there's no steel left to fight with anywhere.","giver":"Thane Borric","where":"The Emberforge","start":"From Thane Borric","req":["Heat of the Mountain"],"boss":false,"stages":1},{"id":"ef_obsidian","c":"ch09_emberforge","g":"story","n":"Obsidian Shift","main":true,"rep":false,"cd":"","tags":["Mining","Gathering"],"$":4050,"xp":720,"items":[],"hook":"The lava keeps rising toward the forge, like something is pushing it. Wall it in.","giver":"Thane Borric","where":"The Emberforge","start":"From Thane Borric","req":["Feed the Forge"],"boss":false,"stages":1},{"id":"ef_magma_cubes","c":"ch09_emberforge","g":"story","n":"Hot Blobs","main":true,"rep":false,"cd":"","tags":["Combat","Gathering"],"$":5280,"xp":936,"items":[],"hook":"Magma cubes keep spilling into the forge. They used to be my smiths.","giver":"Thane Borric","where":"The Emberforge","start":"From Thane Borric","req":["Obsidian Shift"],"boss":false,"stages":1},{"id":"ef_masterwork","c":"ch09_emberforge","g":"story","n":"The Masterwork","main":true,"rep":false,"cd":"","tags":["Crafting","Gathering"],"$":6060,"xp":1080,"items":["Emberforged Pick"],"hook":"You'll need a real weapon for what's coming. Bring diamonds, I'll show you how.","giver":"Thane Borric","where":"The Emberforge","start":"From Thane Borric","req":["Hot Blobs"],"boss":false,"stages":1},{"id":"ef_nether_trip","c":"ch09_emberforge","g":"story","n":"A Trip Below","main":true,"rep":false,"cd":"","tags":["Adventure","Gathering"],"$":4050,"xp":720,"items":[],"hook":"The best materials come from the Nether. Things go there that the Afterlife wants to forget.","giver":"Thane Borric","where":"The Emberforge","start":"From Thane Borric","req":["The Masterwork"],"boss":false,"stages":2},{"id":"ef_debris","c":"ch09_emberforge","g":"story","n":"Ancient Debris","main":true,"rep":false,"cd":"","tags":["Mining","Delivery"],"$":6060,"xp":1080,"items":[],"hook":"Ancient debris. Old souls pressed into stone. Deep in the Nether, near the lava.","giver":"Thane Borric","where":"The Emberforge","start":"From Thane Borric","req":["A Trip Below"],"boss":false,"stages":2},{"id":"ef_apprentices","c":"ch09_emberforge","g":"story","n":"Teaching the Apprentices","main":true,"rep":false,"cd":"","tags":["Crafting"],"$":4050,"xp":720,"items":[],"hook":"My last apprentices need to see someone fighting back. Show them it can be done.","giver":"Thane Borric","where":"The Emberforge","start":"From Thane Borric","req":["Ancient Debris"],"boss":false,"stages":1},{"id":"","c":"ch09_emberforge","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":12150,"xp":2160,"items":["An Ember","A keepsake item"],"hook":"Every night, something climbs out of the lava.","giver":"Thane Borric","where":"The Emberforge","start":"From Thane Borric","req":["Teaching the Apprentices"],"boss":true,"stages":2,"bn":"The Molten Brute","bid":"ef_molten_brute"},{"id":"bw_arrival","c":"ch10_bonewaste","g":"story","n":"The Oasis","main":true,"rep":false,"cd":"","tags":["Travel"],"$":4500,"xp":800,"items":[],"hook":"Cross the dunes to the Bonewaste Oasis.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"bw_water","c":"ch10_bonewaste","g":"story","n":"Water for the Caravan","main":true,"rep":false,"cd":"","tags":["Gathering","Crafting"],"$":4500,"xp":800,"items":[],"hook":"A caravan without water is just a slower way to fade.","giver":"Nadira","where":"Bonewaste Oasis","start":"From Nadira","req":["The Oasis"],"boss":false,"stages":1},{"id":"bw_husks","c":"ch10_bonewaste","g":"story","n":"Husk Raiders","main":true,"rep":false,"cd":"","tags":["Combat"],"$":5850,"xp":1040,"items":[],"hook":"Husks wait under the sand for travellers. They used to be travellers. Clear the road.","giver":"Nadira","where":"Bonewaste Oasis","start":"From Nadira","req":["Water for the Caravan"],"boss":false,"stages":1},{"id":"bw_camels","c":"ch10_bonewaste","g":"story","n":"Camel Train","main":true,"rep":false,"cd":"","tags":["Animals"],"$":4500,"xp":800,"items":[],"hook":"We lost camels in a sandstorm. Find them before the desert does.","giver":"Nadira","where":"Bonewaste Oasis","start":"From Nadira","req":["Husk Raiders"],"boss":false,"stages":1},{"id":"bw_desert_temple","c":"ch10_bonewaste","g":"story","n":"Temple Treasure","main":true,"rep":false,"cd":"","tags":["Exploring","Gathering"],"$":5850,"xp":1040,"items":[],"hook":"The old temples were built to hold back the dark. They didn't. Mind the pressure plates.","giver":"Nadira","where":"Bonewaste Oasis","start":"From Nadira","req":["Camel Train"],"boss":false,"stages":1},{"id":"bw_archaeology","c":"ch10_bonewaste","g":"story","n":"The Dig Site","main":true,"rep":false,"cd":"","tags":["Crafting","Gathering"],"$":4500,"xp":800,"items":[],"hook":"Tomas wants the old pottery. The first souls painted their story on it. Dig carefully.","giver":"Nadira","where":"Bonewaste Oasis","start":"From Nadira","req":["Temple Treasure"],"boss":false,"stages":1},{"id":"bw_tomb","c":"ch10_bonewaste","g":"story","n":"The Sealed Tomb","main":true,"rep":false,"cd":"","tags":["Travel","Exploring","Combat"],"$":5850,"xp":1040,"items":[],"hook":"The husks come from the tomb. Whatever is draining this desert is inside.","giver":"Nadira","where":"Bonewaste Oasis","start":"From Nadira","req":["The Dig Site"],"boss":false,"stages":2},{"id":"bw_scarabs","c":"ch10_bonewaste","g":"story","n":"Scarab Swarm","main":true,"rep":false,"cd":"","tags":["Combat"],"$":4500,"xp":800,"items":[],"hook":"The halls are crawling. Better you than me.","giver":"Nadira","where":"Bonewaste Oasis","start":"From Nadira","req":["The Sealed Tomb"],"boss":false,"stages":1},{"id":"","c":"ch10_bonewaste","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":13500,"xp":2400,"items":["An Ember","A keepsake item"],"hook":"Something waits in the deepest chamber of the tomb.","giver":"Nadira","where":"Bonewaste Oasis","start":"From Nadira","req":["Scarab Swarm"],"boss":true,"stages":2,"bn":"The Tomb King","bid":"bw_tomb_king"},{"id":"gw_arrival","c":"ch11_gloomwood","g":"story","n":"Into the Gloom","main":true,"rep":false,"cd":"","tags":["Travel"],"$":4950,"xp":880,"items":[],"hook":"Wade into Gloomwood Swamp and knock on Granny Hesk's door.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"gw_frogs","c":"ch11_gloomwood","g":"story","n":"Frog Friends","main":true,"rep":false,"cd":"","tags":["Animals","Gathering"],"$":4950,"xp":880,"items":[],"hook":"My frogs keep the bugs away. Small lives, but they hold the light better than most.","giver":"Granny Hesk","where":"Granny Hesk's Hut","start":"From Granny Hesk","req":["Into the Gloom"],"boss":false,"stages":1},{"id":"gw_herbs","c":"ch11_gloomwood","g":"story","n":"Swamp Herbs","main":true,"rep":false,"cd":"","tags":["Gathering"],"$":4950,"xp":880,"items":[],"hook":"Granny's stew needs herbs. The good ones grow in the gloom, where nobody dares to look.","giver":"Granny Hesk","where":"Granny Hesk's Hut","start":"From Granny Hesk","req":["Frog Friends"],"boss":false,"stages":1},{"id":"gw_slimes","c":"ch11_gloomwood","g":"story","n":"Slimy Situation","main":true,"rep":false,"cd":"","tags":["Combat","Gathering"],"$":6420,"xp":1144,"items":[],"hook":"The slimes have gotten into my pantry. Again. Some things never change, even at the end of the world.","giver":"Granny Hesk","where":"Granny Hesk's Hut","start":"From Granny Hesk","req":["Swamp Herbs"],"boss":false,"stages":1},{"id":"gw_wicked_witches","c":"ch11_gloomwood","g":"story","n":"The Wicked Coven","main":true,"rep":false,"cd":"","tags":["Combat"],"$":6420,"xp":1144,"items":[],"hook":"A coven has been bargaining with the dark, trading travellers' light for their own.","giver":"Granny Hesk","where":"Granny Hesk's Hut","start":"From Granny Hesk","req":["Slimy Situation"],"boss":false,"stages":1},{"id":"gw_brew","c":"ch11_gloomwood","g":"story","n":"Granny's Brew","main":true,"rep":false,"cd":"","tags":["Delivery"],"$":4950,"xp":880,"items":[],"hook":"To lift the gloom we need a big brew. Very big. Very smelly. Very necessary.","giver":"Granny Hesk","where":"Granny Hesk's Hut","start":"From Granny Hesk","req":["The Wicked Coven"],"boss":false,"stages":1},{"id":"gw_bog_lanterns","c":"ch11_gloomwood","g":"story","n":"Bog Lanterns","main":true,"rep":false,"cd":"","tags":["Crafting","Building"],"$":4950,"xp":880,"items":[],"hook":"Travellers keep falling in the bog. Some lanterns would help.","giver":"Granny Hesk","where":"Granny Hesk's Hut","start":"From Granny Hesk","req":["Granny's Brew"],"boss":false,"stages":1},{"id":"gw_mangrove","c":"ch11_gloomwood","g":"story","n":"Mangrove Mending","main":true,"rep":false,"cd":"","tags":["Building","Mining"],"$":4950,"xp":880,"items":[],"hook":"The coven burned my mangroves for their rituals. Let's plant new ones.","giver":"Granny Hesk","where":"Granny Hesk's Hut","start":"From Granny Hesk","req":["Bog Lanterns"],"boss":false,"stages":1},{"id":"","c":"ch11_gloomwood","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":14850,"xp":2640,"items":["An Ember","A keepsake item"],"hook":"The coven has a leader. Granny knows who.","giver":"Granny Hesk","where":"Granny Hesk's Hut","start":"From Granny Hesk","req":["Mangrove Mending"],"boss":true,"stages":2,"bn":"The Bog Hag","bid":"gw_bog_hag"},{"id":"sr_arrival","c":"ch12_skyreach","g":"story","n":"Above the Clouds","main":true,"rep":false,"cd":"","tags":["Travel"],"$":5400,"xp":960,"items":[],"hook":"Climb to the observatory above the clouds.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"sr_lenses","c":"ch12_skyreach","g":"story","n":"Polishing Lenses","main":true,"rep":false,"cd":"","tags":["Crafting"],"$":5400,"xp":960,"items":[],"hook":"My lenses are cloudy and I need to see clearly what's coming. New glass, please.","giver":"Astronomer Pell","where":"Skyreach Observatory","start":"From Astronomer Pell","req":["Above the Clouds"],"boss":false,"stages":1},{"id":"sr_phantoms","c":"ch12_skyreach","g":"story","n":"Phantom Menace","main":true,"rep":false,"cd":"","tags":["Combat","Gathering"],"$":7020,"xp":1248,"items":[],"hook":"Phantoms swoop at anyone who stays up late. They were people who couldn't sleep for grief.","giver":"Astronomer Pell","where":"Skyreach Observatory","start":"From Astronomer Pell","req":["Polishing Lenses"],"boss":false,"stages":1},{"id":"sr_star_charts","c":"ch12_skyreach","g":"story","n":"Star Charts","main":true,"rep":false,"cd":"","tags":["Crafting","Exploring"],"$":5400,"xp":960,"items":[],"hook":"Let's map where the light is going, night by night.","giver":"Astronomer Pell","where":"Skyreach Observatory","start":"From Astronomer Pell","req":["Phantom Menace"],"boss":false,"stages":1},{"id":"sr_fallen_star","c":"ch12_skyreach","g":"story","n":"The Fallen Star","main":true,"rep":false,"cd":"","tags":["Travel","Mining"],"$":5400,"xp":960,"items":[],"hook":"A star fell last week. It was dragged down. It's in a crater to the east.","giver":"Astronomer Pell","where":"Skyreach Observatory","start":"From Astronomer Pell","req":["Star Charts"],"boss":false,"stages":2},{"id":"sr_endermen","c":"ch12_skyreach","g":"story","n":"Visitors from the Void","main":true,"rep":false,"cd":"","tags":["Combat","Gathering"],"$":7020,"xp":1248,"items":[],"hook":"Endermen gather around the crater, feeding on what's left of the star.","giver":"Astronomer Pell","where":"Skyreach Observatory","start":"From Astronomer Pell","req":["The Fallen Star"],"boss":false,"stages":1},{"id":"sr_beacon","c":"ch12_skyreach","g":"story","n":"A Signal Fire","main":true,"rep":false,"cd":"","tags":["Crafting"],"$":8100,"xp":1440,"items":[],"hook":"If something up there is taking the light, let's show it we see it. Light a beacon.","giver":"Astronomer Pell","where":"Skyreach Observatory","start":"From Astronomer Pell","req":["Visitors from the Void"],"boss":false,"stages":1},{"id":"sr_decode","c":"ch12_skyreach","g":"story","n":"The Message","main":true,"rep":false,"cd":"","tags":["Talking"],"$":5400,"xp":960,"items":[],"hook":"The pattern spells something. Ask Quill and Tomas. I'm afraid of what it says.","giver":"Astronomer Pell","where":"Skyreach Observatory","start":"From Astronomer Pell","req":["A Signal Fire"],"boss":false,"stages":1},{"id":"","c":"ch12_skyreach","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":16200,"xp":2880,"items":["An Ember","A keepsake item"],"hook":"Something is coming down from the stars tonight.","giver":"Astronomer Pell","where":"Skyreach Observatory","start":"From Astronomer Pell","req":["The Message"],"boss":true,"stages":2,"bn":"The Void Herald","bid":"sr_void_herald"},{"id":"st_return","c":"ch13_tremors","g":"story","n":"Back to the Plaza","main":true,"rep":false,"cd":"","tags":["Travel"],"$":5850,"xp":1040,"items":[],"hook":"Go home to the Plaza. Something has changed while you were away.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"st_night_watch","c":"ch13_tremors","g":"story","n":"Night Watch","main":true,"rep":false,"cd":"","tags":["Combat"],"$":7620,"xp":1352,"items":[],"hook":"They're at the edge of the Plaza now. Hold them back tonight, or there won't be a Plaza tomorrow.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["Back to the Plaza"],"boss":false,"stages":1},{"id":"st_lamps","c":"ch13_tremors","g":"story","n":"Light the Way","main":true,"rep":false,"cd":"","tags":["Crafting","Building"],"$":5850,"xp":1040,"items":[],"hook":"If the Hearthfire can't light the Plaza, we'll do it ourselves. Every lantern you can make.","giver":"Bram","where":"The Afterlife Plaza","start":"From Bram","req":["Night Watch"],"boss":false,"stages":1},{"id":"st_tremor_trace","c":"ch13_tremors","g":"story","n":"Follow the Tremors","main":true,"rep":false,"cd":"","tags":["Travel","Exploring"],"$":5850,"xp":1040,"items":[],"hook":"The shaking comes from the hills east of here. Something is splitting the world open.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["Light the Way"],"boss":false,"stages":2},{"id":"st_rift_monsters","c":"ch13_tremors","g":"story","n":"From the Crack","main":true,"rep":false,"cd":"","tags":["Combat"],"$":7620,"xp":1352,"items":[],"hook":"Faded souls pour out of that crack every night. Hold them back while I read.","giver":"Tomas","where":"The Afterlife Plaza","start":"From Tomas","req":["Follow the Tremors"],"boss":false,"stages":1},{"id":"st_old_records","c":"ch13_tremors","g":"story","n":"The Oldest Book","main":true,"rep":false,"cd":"","tags":["Delivery"],"$":5850,"xp":1040,"items":[],"hook":"I need every old book that's left. Somewhere in them is how to stop it.","giver":"Tomas","where":"The Afterlife Plaza","start":"From Tomas","req":["From the Crack"],"boss":false,"stages":1},{"id":"st_friends_meeting","c":"ch13_tremors","g":"story","n":"The Council of Friends","main":true,"rep":false,"cd":"","tags":["Delivery"],"$":5850,"xp":1040,"items":[],"hook":"Call our friends together. Whatever we do next, we do together, or we fade alone.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["The Oldest Book"],"boss":false,"stages":2},{"id":"","c":"ch13_tremors","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":17550,"xp":3120,"items":["An Ember","A keepsake item"],"hook":"Something huge guards the rift. Beat it and the crack will close.","giver":"Tomas","where":"The Afterlife Plaza","start":"From Tomas","req":["The Council of Friends"],"boss":true,"stages":2,"bn":"The Rift Guardian","bid":"st_rift_guardian"},{"id":"cc_arrival","c":"ch14_crystal_caverns","g":"story","n":"The Glittering Dark","main":true,"rep":false,"cd":"","tags":["Travel"],"$":6300,"xp":1120,"items":[],"hook":"Descend into the Crystal Caverns and find Gemma.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"cc_geodes","c":"ch14_crystal_caverns","g":"story","n":"Geode Survey","main":true,"rep":false,"cd":"","tags":["Mining","Crafting"],"$":6300,"xp":1120,"items":[],"hook":"Map the geodes for me? Bring samples.","giver":"Gemma","where":"The Crystal Caverns","start":"From Gemma","req":["The Glittering Dark"],"boss":false,"stages":1},{"id":"cc_deep_ores","c":"ch14_crystal_caverns","g":"story","n":"Deep Treasures","main":true,"rep":false,"cd":"","tags":["Mining"],"$":8190,"xp":1456,"items":[],"hook":"Deeper down the rocks get prettier. And more dangerous.","giver":"Gemma","where":"The Crystal Caverns","start":"From Gemma","req":["Geode Survey"],"boss":false,"stages":1},{"id":"cc_warden_quiet","c":"ch14_crystal_caverns","g":"story","n":"Quiet Feet","main":true,"rep":false,"cd":"","tags":["Gathering","Crafting"],"$":6300,"xp":1120,"items":[],"hook":"Something huge sleeps in the deep dark. Let's not wake it.","giver":"Gemma","where":"The Crystal Caverns","start":"From Gemma","req":["Deep Treasures"],"boss":false,"stages":1},{"id":"cc_crawlers","c":"ch14_crystal_caverns","g":"story","n":"Cave Crawlers","main":true,"rep":false,"cd":"","tags":["Combat"],"$":8190,"xp":1456,"items":[],"hook":"The tunnels are crawling. My notes keep getting webbed.","giver":"Gemma","where":"The Crystal Caverns","start":"From Gemma","req":["Quiet Feet"],"boss":false,"stages":1},{"id":"cc_lights","c":"ch14_crystal_caverns","g":"story","n":"Glow Path","main":true,"rep":false,"cd":"","tags":["Gathering","Building"],"$":6300,"xp":1120,"items":[],"hook":"A glowing path, so anyone lost down here can find the way out before they fade.","giver":"Gemma","where":"The Crystal Caverns","start":"From Gemma","req":["Cave Crawlers"],"boss":false,"stages":1},{"id":"cc_singing_crystal","c":"ch14_crystal_caverns","g":"story","n":"The Singing Crystal","main":true,"rep":false,"cd":"","tags":["Exploring","Crafting"],"$":6300,"xp":1120,"items":[],"hook":"The biggest crystal sings when the chimes play. Try it.","giver":"Gemma","where":"The Crystal Caverns","start":"From Gemma","req":["Glow Path"],"boss":false,"stages":2},{"id":"","c":"ch14_crystal_caverns","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":18900,"xp":3360,"items":["An Ember","A keepsake item"],"hook":"Something guards the deep geode, and the tremors have woken it.","giver":"Gemma","where":"The Crystal Caverns","start":"From Gemma","req":["The Singing Crystal"],"boss":true,"stages":2,"bn":"The Crystal Golem","bid":"cc_crystal_golem"},{"id":"rc_arrival","c":"ch15_redcloak","g":"story","n":"The Redcloak Hills","main":true,"rep":false,"cd":"","tags":["Travel"],"$":6750,"xp":1200,"items":[],"hook":"Ride into the Redcloak Hills and find Captain Rhys.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"rc_patrols","c":"ch15_redcloak","g":"story","n":"Break the Patrols","main":true,"rep":false,"cd":"","tags":["Combat"],"$":8760,"xp":1560,"items":[],"hook":"Their patrols block the road. Break them up.","giver":"Captain Rhys","where":"Redcloak Hideout","start":"From Captain Rhys","req":["The Redcloak Hills"],"boss":false,"stages":1},{"id":"rc_stolen_goods","c":"ch15_redcloak","g":"story","n":"Stolen Goods","main":true,"rep":false,"cd":"","tags":["Exploring","Gathering"],"$":6750,"xp":1200,"items":[],"hook":"They raid the towns for lanterns and candles, anything that holds light. Get it back.","giver":"Captain Rhys","where":"Redcloak Hideout","start":"From Captain Rhys","req":["Break the Patrols"],"boss":false,"stages":1},{"id":"rc_prisoners","c":"ch15_redcloak","g":"story","n":"Free the Villagers","main":true,"rep":false,"cd":"","tags":["Exploring","Combat"],"$":8760,"xp":1560,"items":[],"hook":"The Redcloaks keep prisoners in cages. Get them out.","giver":"Captain Rhys","where":"Redcloak Hideout","start":"From Captain Rhys","req":["Stolen Goods"],"boss":false,"stages":1},{"id":"rc_ravager","c":"ch15_redcloak","g":"story","n":"The Ravager Pen","main":true,"rep":false,"cd":"","tags":["Combat"],"$":10140,"xp":1800,"items":[],"hook":"They've got ravagers. Big, angry, and very smelly.","giver":"Captain Rhys","where":"Redcloak Hideout","start":"From Captain Rhys","req":["Free the Villagers"],"boss":false,"stages":1},{"id":"rc_raid","c":"ch15_redcloak","g":"story","n":"The Big Raid","main":true,"rep":false,"cd":"","tags":["Adventure"],"$":10140,"xp":1800,"items":["Totem of Undying"],"hook":"They're planning a raid. Be ready. Be a hero.","giver":"Captain Rhys","where":"Redcloak Hideout","start":"From Captain Rhys","req":["The Ravager Pen"],"boss":false,"stages":1},{"id":"rc_spy","c":"ch15_redcloak","g":"story","n":"The Captured Note","main":true,"rep":false,"cd":"","tags":["Exploring"],"$":6750,"xp":1200,"items":[],"hook":"Their captain gets orders from someone. Let's find out who.","giver":"Captain Rhys","where":"Redcloak Hideout","start":"From Captain Rhys","req":["The Big Raid"],"boss":false,"stages":2},{"id":"","c":"ch15_redcloak","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":20250,"xp":3600,"items":["An Ember","A keepsake item"],"hook":"The Redcloaks' leader hides in the tower. End this.","giver":"Captain Rhys","where":"Redcloak Hideout","start":"From Captain Rhys","req":["The Captured Note"],"boss":true,"stages":2,"bn":"The Redcloak Captain","bid":"rc_captain"},{"id":"ng_arrival","c":"ch16_nether_gate","g":"story","n":"The Ember Gate","main":true,"rep":false,"cd":"","tags":["Travel"],"$":7200,"xp":1280,"items":[],"hook":"Step into the Nether and find the Ember Gate.","giver":"","where":"","start":"Starts on its own","req":[],"boss":false,"stages":2},{"id":"ng_fire_res","c":"ch16_nether_gate","g":"story","n":"Cool Heads","main":true,"rep":false,"cd":"","tags":["Gathering"],"$":7200,"xp":1280,"items":[],"hook":"Nobody goes past the Gate without fire potions. Brew some.","giver":"Ash the Gatekeeper","where":"The Ember Gate","start":"From Ash the Gatekeeper","req":["The Ember Gate"],"boss":false,"stages":1},{"id":"ng_fortress","c":"ch16_nether_gate","g":"story","n":"Fortress Sweep","main":true,"rep":false,"cd":"","tags":["Combat","Gathering"],"$":9360,"xp":1664,"items":[],"hook":"The fortress is overrun. Clear the halls.","giver":"Ash the Gatekeeper","where":"The Ember Gate","start":"From Ash the Gatekeeper","req":["Cool Heads"],"boss":false,"stages":1},{"id":"ng_piglins","c":"ch16_nether_gate","g":"story","n":"Gold for the Piglins","main":true,"rep":false,"cd":"","tags":["Delivery"],"$":7200,"xp":1280,"items":[],"hook":"Piglins guard the bridge. They can be... bribed.","giver":"Ash the Gatekeeper","where":"The Ember Gate","start":"From Ash the Gatekeeper","req":["Fortress Sweep"],"boss":false,"stages":1},{"id":"ng_bastion","c":"ch16_nether_gate","g":"story","n":"Bastion Raid","main":true,"rep":false,"cd":"","tags":["Exploring","Combat"],"$":10800,"xp":1920,"items":[],"hook":"The gate key has three parts. One is in a bastion.","giver":"Ash the Gatekeeper","where":"The Ember Gate","start":"From Ash the Gatekeeper","req":["Gold for the Piglins"],"boss":false,"stages":1},{"id":"ng_ghasts","c":"ch16_nether_gate","g":"story","n":"Ghast Busters","main":true,"rep":false,"cd":"","tags":["Combat","Gathering"],"$":9360,"xp":1664,"items":[],"hook":"Ghasts keep blowing up the bridge. I'm tired of rebuilding it.","giver":"Ash the Gatekeeper","where":"The Ember Gate","start":"From Ash the Gatekeeper","req":["Bastion Raid"],"boss":false,"stages":1},{"id":"ng_bridge","c":"ch16_nether_gate","g":"story","n":"Mending the Bridge","main":true,"rep":false,"cd":"","tags":["Building"],"$":7200,"xp":1280,"items":[],"hook":"Help me fix the bridge. It's a long way down.","giver":"Ash the Gatekeeper","where":"The Ember Gate","start":"From Ash the Gatekeeper","req":["Ghast Busters"],"boss":false,"stages":1},{"id":"","c":"ch16_nether_gate","g":"story","n":"Chapter boss","main":true,"rep":false,"cd":"","tags":["Boss"],"$":21600,"xp":3840,"items":["An Ember","A keepsake item"],"hook":"Someone holds the key to the Gate, and won't give it up nicely.","giver":"Ash the Gatekeeper","where":"The Ember Gate","start":"From Ash the Gatekeeper","req":["Mending the Bridge"],"boss":true,"stages":2,"bn":"The Cinder Lord","bid":"ng_cinder_lord"},{"id":"","c":"ch17_hollow_keep","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch17_hollow_keep","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch17_hollow_keep","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch17_hollow_keep","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch17_hollow_keep","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch17_hollow_keep","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch17_hollow_keep","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":true,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":false,"rep":true,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"An after-story repeatable. Hidden to avoid spoilers.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":false,"rep":true,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"An after-story repeatable. Hidden to avoid spoilers.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"ch18_friend_in_the_dark","g":"story","n":"Sealed quest","main":false,"rep":true,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"An after-story repeatable. Hidden to avoid spoilers.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"ms_iron_age","c":"milestones","g":"milestone","n":"The Iron Age","main":false,"rep":false,"cd":"","tags":["Gathering"],"$":1500,"xp":250,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":[],"boss":false,"stages":1},{"id":"ms_diamond_pick","c":"milestones","g":"milestone","n":"Diamonds!","main":false,"rep":false,"cd":"","tags":["Gathering","Crafting"],"$":2250,"xp":400,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["The Iron Age"],"boss":false,"stages":1},{"id":"ms_diamond_set","c":"milestones","g":"milestone","n":"Shining Armor","main":false,"rep":false,"cd":"","tags":["Gathering"],"$":6000,"xp":750,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Diamonds!"],"boss":false,"stages":1},{"id":"ms_enchanter","c":"milestones","g":"milestone","n":"The Enchanter","main":false,"rep":false,"cd":"","tags":["Crafting","Enchanting"],"$":4500,"xp":600,"items":["Experience Bottle ×32"],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Diamonds!"],"boss":false,"stages":1},{"id":"ms_ancient_debris","c":"milestones","g":"milestone","n":"Ancient Debris","main":false,"rep":false,"cd":"","tags":["Mining","Gathering"],"$":9000,"xp":1000,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Shining Armor","Into the Nether"],"boss":false,"stages":1},{"id":"ms_netherite_tools","c":"milestones","g":"milestone","n":"Netherite Tools","main":false,"rep":false,"cd":"","tags":["Gathering"],"$":15000,"xp":1500,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Ancient Debris"],"boss":false,"stages":1},{"id":"ms_netherite_set","c":"milestones","g":"milestone","n":"Full Netherite","main":false,"rep":false,"cd":"","tags":["Gathering"],"$":45000,"xp":3000,"items":["Spare Upgrade Template"],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Netherite Tools"],"boss":false,"stages":1},{"id":"ms_elytra","c":"milestones","g":"milestone","n":"Wings of the End","main":false,"rep":false,"cd":"","tags":["Gathering"],"$":30000,"xp":2500,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Cities of the End"],"boss":false,"stages":1},{"id":"ms_trident","c":"milestones","g":"milestone","n":"Trident of the Deep","main":false,"rep":false,"cd":"","tags":["Gathering"],"$":7500,"xp":800,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["The Iron Age"],"boss":false,"stages":1},{"id":"ms_totem","c":"milestones","g":"milestone","n":"Cheating Death","main":false,"rep":false,"cd":"","tags":["Gathering"],"$":7500,"xp":800,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["The Iron Age"],"boss":false,"stages":1},{"id":"ms_nether","c":"milestones","g":"milestone","n":"Into the Nether","main":false,"rep":false,"cd":"","tags":["Adventure","Gathering"],"$":4500,"xp":600,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["The Iron Age"],"boss":false,"stages":2},{"id":"ms_bastion","c":"milestones","g":"milestone","n":"Bastion Raider","main":false,"rep":false,"cd":"","tags":["Adventure","Combat"],"$":7500,"xp":900,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Into the Nether"],"boss":false,"stages":1},{"id":"ms_eye_of_ender","c":"milestones","g":"milestone","n":"Follow the Eye","main":false,"rep":false,"cd":"","tags":["Crafting","Adventure"],"$":6000,"xp":800,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Into the Nether"],"boss":false,"stages":1},{"id":"ms_dragon","c":"milestones","g":"milestone","n":"The Dragon","main":false,"rep":false,"cd":"","tags":["Adventure","Combat"],"$":30000,"xp":5000,"items":["Dragon Breath ×8"],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Follow the Eye"],"boss":false,"stages":2},{"id":"ms_end_city","c":"milestones","g":"milestone","n":"Cities of the End","main":false,"rep":false,"cd":"","tags":["Adventure","Combat","Gathering"],"$":18000,"xp":2000,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["The Dragon"],"boss":false,"stages":1},{"id":"ms_wither","c":"milestones","g":"milestone","n":"The Wither","main":false,"rep":false,"cd":"","tags":["Gathering","Combat"],"$":30000,"xp":5000,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Into the Nether"],"boss":false,"stages":2},{"id":"ms_beacon","c":"milestones","g":"milestone","n":"A Beacon of Light","main":false,"rep":false,"cd":"","tags":["Crafting"],"$":22500,"xp":2000,"items":["Iron Block ×16"],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["The Wither"],"boss":false,"stages":1},{"id":"ms_warden","c":"milestones","g":"milestone","n":"The Deep Dark","main":false,"rep":false,"cd":"","tags":["Mining","Gathering","Combat"],"$":36000,"xp":5000,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Shining Armor"],"boss":false,"stages":2},{"id":"ms_conduit","c":"milestones","g":"milestone","n":"Heart of the Ocean","main":false,"rep":false,"cd":"","tags":["Combat","Crafting"],"$":18000,"xp":2500,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Trident of the Deep"],"boss":false,"stages":1},{"id":"ms_trial","c":"milestones","g":"milestone","n":"Trial Chambers","main":false,"rep":false,"cd":"","tags":["Combat","Gathering","Crafting"],"$":24000,"xp":3000,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Diamonds!"],"boss":false,"stages":2},{"id":"ms_rancher","c":"milestones","g":"milestone","n":"Rancher","main":false,"rep":false,"cd":"","tags":["Animals"],"$":2250,"xp":300,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":[],"boss":false,"stages":1},{"id":"ms_best_friend","c":"milestones","g":"milestone","n":"Best Friend","main":false,"rep":false,"cd":"","tags":["Animals"],"$":1500,"xp":300,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":[],"boss":false,"stages":1},{"id":"ms_horse_whisperer","c":"milestones","g":"milestone","n":"Horse Whisperer","main":false,"rep":false,"cd":"","tags":["Animals"],"$":3000,"xp":400,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Best Friend"],"boss":false,"stages":1},{"id":"ms_master_angler","c":"milestones","g":"milestone","n":"Master Angler","main":false,"rep":false,"cd":"","tags":["Fishing"],"$":6000,"xp":800,"items":["Lucky Rod"],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":[],"boss":false,"stages":1},{"id":"ms_farmer","c":"milestones","g":"milestone","n":"Harvest Master","main":false,"rep":false,"cd":"","tags":["Gathering","Crafting"],"$":7500,"xp":800,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":[],"boss":false,"stages":1},{"id":"ms_monster_hunter","c":"milestones","g":"milestone","n":"Monster Hunter","main":false,"rep":false,"cd":"","tags":["Combat"],"$":22500,"xp":3000,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":[],"boss":false,"stages":1},{"id":"ms_prospector","c":"milestones","g":"milestone","n":"Prospector","main":false,"rep":false,"cd":"","tags":["Mining"],"$":22500,"xp":3000,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":[],"boss":false,"stages":1},{"id":"ms_veteran","c":"milestones","g":"milestone","n":"Veteran","main":false,"rep":false,"cd":"","tags":["Levels"],"$":15000,"xp":0,"items":[],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["The Enchanter"],"boss":false,"stages":1},{"id":"ms_hero_village","c":"milestones","g":"milestone","n":"Hero of the Village","main":false,"rep":false,"cd":"","tags":["Adventure"],"$":18000,"xp":2000,"items":["Emerald ×32"],"hook":"","giver":"","where":"","start":"Runs silently in the background","req":["Cheating Death"],"boss":false,"stages":1},{"id":"ss_tobias_hello","c":"side_stories","g":"side","n":"The Wandering Merchant","main":false,"rep":false,"cd":"","tags":["Talking"],"$":900,"xp":160,"items":[],"hook":"Psst. Over here. Got a minute?","giver":"Tobias the Wanderer","where":"The Afterlife Plaza","start":"From Tobias the Wanderer","req":["A Friend Indeed"],"boss":false,"stages":1},{"id":"ss_tobias_rare","c":"side_stories","g":"side","n":"Rare Wares","main":false,"rep":false,"cd":"","tags":["Gathering"],"$":2250,"xp":400,"items":["Emerald ×16"],"hook":"I sell odd things. I need odd things to sell.","giver":"Tobias the Wanderer","where":"The Afterlife Plaza","start":"From Tobias the Wanderer","req":["The Wandering Merchant"],"boss":false,"stages":1},{"id":"ss_tobias_daily","c":"side_stories","g":"side","n":"Tobias's Errand (Daily)","main":false,"rep":true,"cd":"Daily","tags":["Delivery"],"$":2400,"xp":200,"items":[],"hook":"Same as always. Crops for coin.","giver":"Tobias the Wanderer","where":"The Afterlife Plaza","start":"From Tobias the Wanderer","req":["The Wandering Merchant"],"boss":false,"stages":1},{"id":"ss_tobias_map","c":"side_stories","g":"side","n":"Treasure Map","main":false,"rep":false,"cd":"","tags":["Adventure"],"$":16200,"xp":2880,"items":["Tobias's Travel Wings"],"hook":"The greatest treasure is seeing the whole world. Corny? Yes. True? Also yes.","giver":"Tobias the Wanderer","where":"The Afterlife Plaza","start":"From Tobias the Wanderer","req":["Rare Wares"],"boss":false,"stages":1},{"id":"ss_grove_find","c":"side_stories","g":"side","n":"The Secret Grove","main":false,"rep":false,"cd":"","tags":["Travel"],"$":1800,"xp":320,"items":[],"hook":"I'll tell you a secret. There's a hidden grove where things still grow. Can you find it?","giver":"Grandma Fern","where":"The Afterlife Plaza","start":"From Grandma Fern","req":["The Plaza Garden"],"boss":false,"stages":2},{"id":"ss_grove_bees","c":"side_stories","g":"side","n":"Busy Bees","main":false,"rep":false,"cd":"","tags":["Animals","Crafting","Building"],"$":2250,"xp":400,"items":["Honey Bottle ×8"],"hook":"The grove needs bees. Lots of bees.","giver":"Grandma Fern","where":"The Afterlife Plaza","start":"From Grandma Fern","req":["The Secret Grove"],"boss":false,"stages":1},{"id":"ss_grove_flowers","c":"side_stories","g":"side","n":"Every Flower","main":false,"rep":false,"cd":"","tags":["Gathering"],"$":2250,"xp":400,"items":[],"hook":"I'm making a bouquet for the vigil. One flower for every name Tomas has lost.","giver":"Grandma Fern","where":"The Afterlife Plaza","start":"From Grandma Fern","req":["The Secret Grove"],"boss":false,"stages":1},{"id":"ss_crypt_keeper","c":"side_stories","g":"side","n":"The Crypt Keeper","main":false,"rep":false,"cd":"","tags":["Talking"],"$":2700,"xp":480,"items":[],"hook":"Psst... down here.","giver":"The Crypt Keeper","where":"The Forgotten Crypt","start":"From The Crypt Keeper","req":["the chapter boss fight"],"boss":false,"stages":1},{"id":"ss_crypt_clear","c":"side_stories","g":"side","n":"Clear the Crypt","main":false,"rep":false,"cd":"","tags":["Dungeon"],"$":9000,"xp":1600,"items":["Diamond ×4"],"hook":"Clear the crypt. Every room, and whatever waits at the bottom.","giver":"The Crypt Keeper","where":"The Forgotten Crypt","start":"From The Crypt Keeper","req":["The Crypt Keeper"],"boss":false,"stages":2},{"id":"ss_crypt_weekly","c":"side_stories","g":"side","n":"Crypt Patrol (Weekly)","main":false,"rep":true,"cd":"Weekly","tags":["Dungeon"],"$":18000,"xp":1500,"items":["Diamond ×2"],"hook":"They're back. Told you.","giver":"The Crypt Keeper","where":"The Forgotten Crypt","start":"From The Crypt Keeper","req":["Clear the Crypt"],"boss":false,"stages":1},{"id":"ss_pen_pal","c":"side_stories","g":"side","n":"Pen Pals","main":false,"rep":false,"cd":"","tags":["Crafting","Delivery"],"$":1350,"xp":240,"items":[],"hook":"Write a welcome letter, for the next soul who comes through. There will be one. There has to be.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["A Friend Indeed"],"boss":false,"stages":1},{"id":"ss_gift_daily","c":"side_stories","g":"side","n":"A Small Kindness (Daily)","main":false,"rep":true,"cd":"Daily","tags":["Delivery"],"$":1500,"xp":150,"items":[],"hook":"Lonely souls fade first. Let's leave something kind on a few doorsteps today.","giver":"Mira","where":"The Afterlife Plaza","start":"From Mira","req":["A Friend Indeed"],"boss":false,"stages":1},{"id":"ss_pet_friend","c":"side_stories","g":"side","n":"A Loyal Friend","main":false,"rep":false,"cd":"","tags":["Animals"],"$":1800,"xp":320,"items":["Lead ×2"],"hook":"Everybody should have someone to look after. It's harder to fade when something needs you.","giver":"Ranger Wren","where":"Ranger's Lodge","start":"From Ranger Wren","req":["The Rangers' Lodge"],"boss":false,"stages":1},{"id":"ss_horse_race","c":"side_stories","g":"side","n":"The Plaza Derby","main":false,"rep":false,"cd":"","tags":["Animals","Crafting","Travel"],"$":2700,"xp":480,"items":[],"hook":"A race! From the Plaza to the Harbor. We need something to cheer about.","giver":"Tomas","where":"The Afterlife Plaza","start":"From Tomas","req":["Saltmeadow Harbor"],"boss":false,"stages":2},{"id":"ss_hunt_daily","c":"side_stories","g":"side","n":"Monster Patrol (Daily)","main":false,"rep":true,"cd":"Daily","tags":["Combat"],"$":3000,"xp":250,"items":[],"hook":"The faded roam closer every night. Keep the roads clear today.","giver":"Ranger Wren","where":"Ranger's Lodge","start":"From Ranger Wren","req":["The Rangers' Lodge"],"boss":false,"stages":1},{"id":"ss_mine_daily","c":"side_stories","g":"side","n":"Ore Order (Daily)","main":false,"rep":true,"cd":"Daily","tags":["Mining"],"$":2700,"xp":200,"items":[],"hook":"The forge is hungry today too. Every blade counts.","giver":"Greta","where":"The Afterlife Plaza","start":"From Greta","req":["An Order for Greta"],"boss":false,"stages":1},{"id":"ss_star_weekly","c":"side_stories","g":"side","n":"Falling Stars (Weekly)","main":false,"rep":true,"cd":"Weekly","tags":["Mining","Combat"],"$":18000,"xp":1500,"items":["Ender Pearl ×8"],"hook":"More stars were dragged down this week.","giver":"Astronomer Pell","where":"Skyreach Observatory","start":"From Astronomer Pell","req":["The Fallen Star"],"boss":false,"stages":1},{"id":"wp_inn_pantry","c":"wayside_stops","g":"wayside","n":"A Full Pantry","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":1800,"xp":320,"items":[],"hook":"Welcome to the Crossroads. Every road meets here. Fewer travellers walk them every year.","giver":"Marta the Innkeeper","where":"The Crossroads Inn","start":"From Marta the Innkeeper","req":[],"boss":false,"stages":1},{"id":"wp_inn_rowdy","c":"wayside_stops","g":"wayside","n":"Rowdy Regulars","main":false,"rep":false,"cd":"","tags":["Combat"],"$":2250,"xp":400,"items":["Golden Apple"],"hook":"The faded gather outside my windows at night, staring at the light.","giver":"Marta the Innkeeper","where":"The Crossroads Inn","start":"From Marta the Innkeeper","req":["A Full Pantry"],"boss":false,"stages":2},{"id":"wp_farm_harvest","c":"wayside_stops","g":"wayside","n":"Harvest Help","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":1800,"xp":320,"items":["Bread ×16"],"hook":"My sons faded last winter. Help an old farmer bring the harvest in?","giver":"Old Hob","where":"Miller's Farm","start":"From Old Hob","req":[],"boss":false,"stages":1},{"id":"wp_farm_pests","c":"wayside_stops","g":"wayside","n":"Pests in the Fields","main":false,"rep":false,"cd":"","tags":["Combat"],"$":2250,"xp":400,"items":["Pumpkin Pie ×8"],"hook":"Something tramples my crops every night. It walks like my eldest used to.","giver":"Old Hob","where":"Miller's Farm","start":"From Old Hob","req":["Harvest Help"],"boss":false,"stages":2},{"id":"wp_tower_rebuild","c":"wayside_stops","g":"wayside","n":"Rebuild the Watch","main":false,"rep":false,"cd":"","tags":["Building"],"$":3600,"xp":640,"items":[],"hook":"This tower watched the north road for a thousand years. I'm the last of its garrison. Help me patch it up.","giver":"Sergeant Pike","where":"The Ruined Watchtower","start":"From Sergeant Pike","req":[],"boss":false,"stages":2},{"id":"wp_tower_signal","c":"wayside_stops","g":"wayside","n":"Signal Fires","main":false,"rep":false,"cd":"","tags":["Crafting","Delivery"],"$":4050,"xp":720,"items":["Spyglass"],"hook":"If the dark comes down the road, we light the fires. If we have any fires.","giver":"Sergeant Pike","where":"The Ruined Watchtower","start":"From Sergeant Pike","req":["Rebuild the Watch"],"boss":false,"stages":1},{"id":"wp_wreck_food","c":"wayside_stops","g":"wayside","n":"Castaway","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":3600,"xp":640,"items":[],"hook":"A person! A real person! I was starting to forget what my own voice sounded like.","giver":"Finn the Castaway","where":"The Wreck of the Gull","start":"From Finn the Castaway","req":[],"boss":false,"stages":1},{"id":"wp_wreck_cargo","c":"wayside_stops","g":"wayside","n":"Lost Cargo","main":false,"rep":false,"cd":"","tags":["Fishing"],"$":4050,"xp":720,"items":["Nautilus Shell ×2"],"hook":"The Gull's cargo is scattered all over the bay. Fish some of it up for me?","giver":"Finn the Castaway","where":"The Wreck of the Gull","start":"From Finn the Castaway","req":["Castaway"],"boss":false,"stages":2},{"id":"wp_shrine_candles","c":"wayside_stops","g":"wayside","n":"Candles for the Shrine","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":3600,"xp":640,"items":[],"hook":"The candles are burning low, and each one that goes out is a name forgotten. Bring more.","giver":"Sister Ivy","where":"The Wayside Shrine","start":"From Sister Ivy","req":[],"boss":false,"stages":1},{"id":"wp_shrine_flowers","c":"wayside_stops","g":"wayside","n":"Flowers for a Friend","main":false,"rep":false,"cd":"","tags":["Building"],"$":4050,"xp":720,"items":["Experience Bottle ×8"],"hook":"Every flower here is for someone who faded. Help me keep up.","giver":"Sister Ivy","where":"The Wayside Shrine","start":"From Sister Ivy","req":["Candles for the Shrine"],"boss":false,"stages":1},{"id":"wp_ott_logs","c":"wayside_stops","g":"wayside","n":"Wood for Winter","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":3600,"xp":640,"items":[],"hook":"Winter comes early in the pines. My axe arm is tired.","giver":"Old Ott","where":"Old Ott's Cabin","start":"From Old Ott","req":[],"boss":false,"stages":1},{"id":"wp_ott_pillagers","c":"wayside_stops","g":"wayside","n":"Unwelcome Neighbours","main":false,"rep":false,"cd":"","tags":["Combat"],"$":4050,"xp":720,"items":["Arrow ×32"],"hook":"Redcloaks camp in the woods. They want my lantern. They can't have it.","giver":"Old Ott","where":"Old Ott's Cabin","start":"From Old Ott","req":["Wood for Winter"],"boss":false,"stages":2},{"id":"wp_grotto_caps","c":"wayside_stops","g":"wayside","n":"Glowcap Gathering","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":3600,"xp":640,"items":["Mushroom Stew ×4"],"hook":"Moo. Sorry. Hello. My little mushrooms need friends to grow with.","giver":"Mossy the Mushroom Keeper","where":"Glowcap Grotto","start":"From Mossy the Mushroom Keeper","req":[],"boss":false,"stages":1},{"id":"wp_grotto_light","c":"wayside_stops","g":"wayside","n":"Bright Ideas","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":4500,"xp":800,"items":["Golden Carrot ×16"],"hook":"The dark is creeping into the deep end of the grotto. I heard of glowing mushrooms in the Nether...","giver":"Mossy the Mushroom Keeper","where":"Glowcap Grotto","start":"From Mossy the Mushroom Keeper","req":["Glowcap Gathering"],"boss":false,"stages":1},{"id":"wp_kesh_dye","c":"wayside_stops","g":"wayside","n":"Caravan Colours","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":3600,"xp":640,"items":[],"hook":"My caravan flags are sun-bleached. Cactus makes a fine green dye, if you smelt it.","giver":"Kesh the Caravan Master","where":"The Dusty Lantern Inn","start":"From Kesh the Caravan Master","req":[],"boss":false,"stages":1},{"id":"wp_kesh_husks","c":"wayside_stops","g":"wayside","n":"Husks on the Road","main":false,"rep":false,"cd":"","tags":["Combat"],"$":4050,"xp":720,"items":["Emerald ×6"],"hook":"Husks lurk along the dunes. My caravans won't leave the inn.","giver":"Kesh the Caravan Master","where":"The Dusty Lantern Inn","start":"From Kesh the Caravan Master","req":["Caravan Colours"],"boss":false,"stages":2},{"id":"wp_odo_maps","c":"wayside_stops","g":"wayside","n":"Blank Maps","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":4050,"xp":720,"items":[],"hook":"I'm mapping the whole Afterlife. I've run out of maps. Ironic.","giver":"Mapmaker Odo","where":"The Cartographer's Cabin","start":"From Mapmaker Odo","req":[],"boss":false,"stages":1},{"id":"wp_odo_explore","c":"wayside_stops","g":"wayside","n":"The Explorer's Eye","main":false,"rep":false,"cd":"","tags":["Exploring"],"$":4950,"xp":880,"items":["Filled Map","Experience Bottle ×16"],"hook":"Go see the world, then come tell me about it. That's the job.","giver":"Mapmaker Odo","where":"The Cartographer's Cabin","start":"From Mapmaker Odo","req":["Blank Maps"],"boss":false,"stages":2},{"id":"wp_rook_banner","c":"wayside_stops","g":"wayside","n":"A Change of Colours","main":false,"rep":false,"cd":"","tags":["Crafting","Delivery"],"$":6300,"xp":1120,"items":[],"hook":"A former Redcloak wants a fresh start. Help him change his colours.","giver":"Rook the Reformed","where":"Redcloak Lookout","start":"From Rook the Reformed","req":[],"boss":false,"stages":1},{"id":"wp_rook_repay","c":"wayside_stops","g":"wayside","n":"Paying It Back","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":6750,"xp":1200,"items":["Diamond ×2"],"hook":"Rook took a lot from a lot of people. Help him start paying it back.","giver":"Rook the Reformed","where":"Redcloak Lookout","start":"From Rook the Reformed","req":["A Change of Colours"],"boss":false,"stages":2},{"id":"wp_alder_bread","c":"wayside_stops","g":"wayside","n":"Bread for Pilgrims","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":6300,"xp":1120,"items":[],"hook":"Travellers arrive here hungry from every direction. We share what we have.","giver":"Brother Alder","where":"Pilgrim's Rest","start":"From Brother Alder","req":[],"boss":false,"stages":1},{"id":"wp_alder_lanterns","c":"wayside_stops","g":"wayside","n":"Light the Way","main":false,"rep":false,"cd":"","tags":["Building"],"$":6750,"xp":1200,"items":["Experience Bottle ×16"],"hook":"Let's make sure nobody arrives here in the dark.","giver":"Brother Alder","where":"Pilgrim's Rest","start":"From Brother Alder","req":["Bread for Pilgrims"],"boss":false,"stages":1},{"id":"wp_lin_spyglass","c":"wayside_stops","g":"wayside","n":"Eyes on the Horizon","main":false,"rep":false,"cd":"","tags":["Crafting","Delivery"],"$":6300,"xp":1120,"items":[],"hook":"I dropped my spyglass off the tower. Don't laugh.","giver":"Watcher Lin","where":"Farwatch Tower","start":"From Watcher Lin","req":[],"boss":false,"stages":1},{"id":"wp_lin_phantoms","c":"wayside_stops","g":"wayside","n":"Night Watch","main":false,"rep":false,"cd":"","tags":["Combat"],"$":6750,"xp":1200,"items":["Phantom Membrane ×4"],"hook":"Phantoms circle the tower every night. They were people who couldn't sleep for grief. Neither can I.","giver":"Watcher Lin","where":"Farwatch Tower","start":"From Watcher Lin","req":["Eyes on the Horizon"],"boss":false,"stages":2},{"id":"wp_bella_meal","c":"wayside_stops","g":"wayside","n":"Last Hot Meal","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":6750,"xp":1200,"items":[],"hook":"Bella sends every traveller on the long road off with a full belly.","giver":"Bella","where":"The Last Lantern Inn","start":"From Bella","req":[],"boss":false,"stages":1},{"id":"wp_bella_road","c":"wayside_stops","g":"wayside","n":"Brave Travellers","main":false,"rep":false,"cd":"","tags":["Combat"],"$":7200,"xp":1280,"items":["Golden Apple ×2"],"hook":"The road past the inn gets darker every night.","giver":"Bella","where":"The Last Lantern Inn","start":"From Bella","req":["Last Hot Meal"],"boss":false,"stages":2},{"id":"wp_gus_fences","c":"wayside_stops","g":"wayside","n":"Frontier Fences","main":false,"rep":false,"cd":"","tags":["Delivery"],"$":6300,"xp":1120,"items":[],"hook":"The cows keep wandering into the dark woods. They're very brave. Too brave.","giver":"Gus","where":"Frontier Homestead","start":"From Gus","req":[],"boss":false,"stages":1},{"id":"wp_gus_herd","c":"wayside_stops","g":"wayside","n":"Grow the Herd","main":false,"rep":false,"cd":"","tags":["Animals"],"$":6750,"xp":1200,"items":["Lead ×2","Name Tag"],"hook":"Furthest farm in the Afterlife needs the biggest herd in the Afterlife.","giver":"Gus","where":"Frontier Homestead","start":"From Gus","req":["Frontier Fences"],"boss":false,"stages":1},{"id":"","c":"wayside_stops","g":"wayside","n":"Sealed quest","main":false,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"wayside_stops","g":"wayside","n":"Sealed quest","main":false,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"wayside_stops","g":"wayside","n":"Sealed quest","main":false,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0},{"id":"","c":"wayside_stops","g":"wayside","n":"Sealed quest","main":false,"rep":false,"cd":"","tags":[],"$":null,"xp":null,"items":[],"hook":"Hidden to avoid spoilers. It shows up in your journal when you reach it.","giver":"","where":"","start":"","req":[],"boss":false,"sealed":true,"stages":0}]};
+(function(){
+  var arts=[].slice.call(document.querySelectorAll('article'));
+  var links=[].slice.call(document.querySelectorAll('nav.side a'));
+  var side=document.getElementById('side'), btn=document.getElementById('menubtn');
+  var ids={}; arts.forEach(function(a){ids[a.id]=a;});
+  function show(id){
+    if(!ids[id]) id='main-page';
+    arts.forEach(function(a){a.classList.toggle('on',a.id===id);});
+    links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+id);});
+    document.title=(id==='main-page'?'Afterlife Story Wiki':ids[id].dataset.title+' · Afterlife Story Wiki');
+    side.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+    window.scrollTo(0,0);
+  }
+  function route(){show((location.hash||'#main-page').slice(1));}
+  window.addEventListener('hashchange',route);
+  btn.addEventListener('click',function(){var o=side.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function num(n){return n==null?'':Number(n).toLocaleString('en-US');}
+
+  /* ---------- chapters ---------- */
+  var CH={}; DATA.chapters.forEach(function(c){CH[c.id]=c;});
+  var counts={}; DATA.quests.forEach(function(q){counts[q.c]=(counts[q.c]||0)+1;});
+  var actName={1:'I',2:'II',3:'III'};
+  (function(){
+    var h='<table><tr><th class="n">#</th><th>Chapter</th><th>Act</th><th>Hook</th><th class="n">Quests</th><th class="n">Chapter bonus</th></tr>';
+    DATA.chapters.filter(function(c){return c.num;}).forEach(function(c){
+      h+='<tr><td class="n">'+c.num+'</td><td><b>'+esc(c.short)+'</b></td><td>'+actName[c.act]+'</td><td>'+esc(c.desc)+'</td><td class="n">'+counts[c.id]+'</td><td class="n">'+num(c.money)+(c.items.length?'<br><small>+ '+esc(c.items.join(', '))+'</small>':'')+'</td></tr>';
+    });
+    document.getElementById('ch-table').innerHTML=h+'</table>';
+  })();
+
+  /* ---------- quest list ---------- */
+  var Qs=DATA.quests.map(function(q,i){q.key=q.id||q.bid||(q.c+'#'+i);q.i=i;return q;});
+  var done={}; try{done=JSON.parse(localStorage.getItem('afterlife-wiki-done')||'{}')||{};}catch(e){done={};}
+  function saveDone(){try{localStorage.setItem('afterlife-wiki-done',JSON.stringify(done));}catch(e){}}
+  var revealed={};
+  var el=function(id){return document.getElementById(id);};
+  var csel=el('ql-c'), grpNames={story:'',side:'Side stories',wayside:'Wayside stops',milestone:'Milestones'};
+  (function(){
+    var h='', acts={1:'Act I: The Dimming',2:'Act II: The Unravelling',3:'Act III: The Hollow Heart'};
+    [1,2,3].forEach(function(a){
+      h+='<optgroup label="'+acts[a]+'">';
+      DATA.chapters.filter(function(c){return c.act===a;}).forEach(function(c){h+='<option value="'+c.id+'">'+c.num+'. '+esc(c.short)+'</option>';});
+      h+='</optgroup>';
+    });
+    h+='<optgroup label="Other">';
+    DATA.chapters.filter(function(c){return !c.num;}).forEach(function(c){h+='<option value="'+c.id+'">'+esc(c.short)+'</option>';});
+    csel.innerHTML+=h+'</optgroup>';
+  })();
+  var TAGS=['Combat','Boss','Gathering','Crafting','Delivery','Building','Mining','Travel','Exploring','Animals','Fishing','Adventure','Enchanting','Dungeon','Talking','Levels'];
+  var tagOn={};
+  el('ql-tags').innerHTML=TAGS.map(function(t){return '<button type="button" class="chip" aria-pressed="false" data-t="'+t+'">'+t+'</button>';}).join('');
+  el('ql-tags').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var t=b.dataset.t;tagOn[t]=!tagOn[t];b.setAttribute('aria-pressed',tagOn[t]?'true':'false');render();});
+
+  function chLabel(c){var x=CH[c];return x.num?('Chapter '+x.num+': '+x.short):x.short;}
+  function matches(q){
+    var t=el('ql-q').value.trim().toLowerCase(), g=el('ql-g').value, c=csel.value;
+    if(g&&q.g!==g) return false;
+    if(c&&q.c!==c) return false;
+    if(el('ql-main').checked&&!q.main) return false;
+    if(el('ql-rep').checked&&!q.rep) return false;
+    if(el('ql-boss').checked&&!q.boss) return false;
+    if(el('ql-done').checked&&done[q.key]) return false;
+    var on=Object.keys(tagOn).filter(function(k){return tagOn[k];});
+    if(on.length&&!on.some(function(k){return q.tags.indexOf(k)>=0;})) return false;
+    if(t){
+      var hay=[q.n,q.hook,q.giver,q.where,chLabel(q.c),q.tags.join(' '),q.cd,q.id,(revealed[q.key]?q.bn+' '+q.bid:'')].join(' ').toLowerCase();
+      if(!t.split(/\s+/).every(function(w){return hay.indexOf(w)>=0;})) return false;
+    }
+    return true;
+  }
+  function row(q){
+    var nm=q.boss&&revealed[q.key]?q.bn:q.n, id=q.boss?(revealed[q.key]?q.bid:''):q.id;
+    var tags=(q.main?'<span class="tag t-main">Main</span>':'')+(q.rep?'<span class="tag t-rep">'+esc(q.cd||'Repeatable')+'</span>':'')+q.tags.map(function(t){return '<span class="tag t-'+t+'">'+t+'</span>';}).join('');
+    var rw=q.sealed?'':('<span class="qr">'+num(q.$)+' money · '+num(q.xp)+' XP</span>');
+    var h='<details class="q'+(q.sealed?' sealed':'')+(done[q.key]?' done':'')+'" data-k="'+esc(q.key)+'"><summary>'+
+      '<input type="checkbox" aria-label="Mark done" '+(done[q.key]?'checked':'')+'>'+
+      '<span class="qn">'+esc(nm)+(q.boss&&!revealed[q.key]?' <button type="button" class="spoil">Show name</button>':'')+'<small>'+esc(chLabel(q.c))+'</small></span>'+
+      '<span class="qtags">'+tags+'</span>'+rw+'</summary><div class="qb">';
+    h+='<p class="hook">“'+esc(q.hook)+'”</p>';
+    if(!q.sealed){
+      h+='<dl>';
+      h+='<dt>Chapter</dt><dd>'+esc(chLabel(q.c))+'</dd>';
+      h+='<dt>How it starts</dt><dd>'+esc(q.start)+'</dd>';
+      if(q.where) h+='<dt>Where</dt><dd>'+esc(q.where)+'</dd>';
+      if(q.req.length) h+='<dt>Needs first</dt><dd>'+esc(q.req.join(', '))+'</dd>';
+      h+='<dt>Steps</dt><dd>'+q.stages+'</dd>';
+      h+='<dt>Rewards</dt><dd>'+num(q.$)+' money, '+num(q.xp)+' XP'+(q.items.length?', '+esc(q.items.join(', ')):'')+'</dd>';
+      if(q.rep) h+='<dt>Repeats</dt><dd>'+esc(q.cd)+'</dd>';
+      if(id) h+='<dt>Track it</dt><dd><code>/story track '+esc(id)+'</code></dd>';
+      else if(q.boss) h+='<dt>Track it</dt><dd><i>Reveal the name to see the id</i></dd>';
+      h+='</dl>';
+    }
+    return h+'</div></details>';
+  }
+  function render(){
+    var list=Qs.filter(matches), s=el('ql-s').value;
+    if(s==='money') list.sort(function(a,b){return (b.$||-1)-(a.$||-1);});
+    else if(s==='name') list.sort(function(a,b){return (a.sealed-b.sealed)||a.n.localeCompare(b.n);});
+    var nd=Qs.filter(function(q){return done[q.key];}).length;
+    el('ql-count').textContent='Showing '+list.length+' of '+Qs.length+' quests · '+nd+' ticked off';
+    if(!list.length){el('ql-list').innerHTML='<div class="empty">No quests match. Try fewer filters.</div>';return;}
+    var h='',last='';
+    list.forEach(function(q){
+      if(s==='story'&&q.c!==last){last=q.c;var c=CH[q.c];h+='<div class="ql-group"><b>'+esc(chLabel(q.c))+'</b><span>'+esc(c.desc)+'</span></div>';}
+      h+=row(q);
+    });
+    el('ql-list').innerHTML=h;
+    el('ql-list').classList.toggle('grouped',s==='story');
+  }
+  var byKey={}; Qs.forEach(function(q){byKey[q.key]=q;});
+  el('ql-list').addEventListener('click',function(e){
+    var d=e.target.closest('details.q'); if(!d) return;
+    var k=d.dataset.k;
+    if(e.target.matches('input[type=checkbox]')){
+      e.stopPropagation(); if(e.target.checked) done[k]=1; else delete done[k]; saveDone();
+      d.classList.toggle('done',!!done[k]);
+      if(el('ql-done').checked&&done[k]) setTimeout(render,250); else {var nd=Qs.filter(function(q){return done[q.key];}).length;el('ql-count').textContent=el('ql-count').textContent.replace(/\d+ ticked off/,nd+' ticked off');}
+      return;
+    }
+    if(e.target.matches('.spoil')){e.preventDefault();revealed[k]=1;var open=d.open;var tmp=document.createElement('div');tmp.innerHTML=row(byKey[k]);var nd2=tmp.firstChild;nd2.open=open;d.replaceWith(nd2);}
+  });
+  ['ql-q','ql-g','ql-c','ql-s','ql-main','ql-rep','ql-boss','ql-done'].forEach(function(id){el(id).addEventListener(id==='ql-q'?'input':'change',render);});
+  el('ql-reset').addEventListener('click',function(){el('ql-q').value='';el('ql-g').value='';csel.value='';el('ql-s').value='story';['ql-main','ql-rep','ql-boss','ql-done'].forEach(function(i){el(i).checked=false;});tagOn={};[].forEach.call(document.querySelectorAll('#ql-tags .chip'),function(b){b.setAttribute('aria-pressed','false');});render();});
+  render();
+  route();
+
+  /* ---------- search ---------- */
+  var idx=arts.map(function(a){return{id:a.id,title:a.dataset.title,text:(a.id==='quests'?'quest list search filter all quests '+Qs.filter(function(q){return !q.sealed;}).map(function(q){return q.n+' '+q.giver;}).join(' '):a.textContent).replace(/\s+/g,' ')};});
+  var q=document.getElementById('q'), res=document.getElementById('results'), sel=-1;
+  function search(term){
+    var words=term.toLowerCase().split(/\s+/).filter(Boolean); if(!words.length) return [];
+    var out=[];
+    idx.forEach(function(d){
+      var t=d.title.toLowerCase(), x=d.text.toLowerCase(), score=0, ok=true;
+      words.forEach(function(w){var c=x.split(w).length-1; if(!c&&t.indexOf(w)<0) ok=false; score+=c+(t.indexOf(w)>=0?20:0);});
+      if(!ok) return;
+      var p=x.indexOf(words[0]); var s=Math.max(0,p-60);
+      var snip=(s>0?'…':'')+d.text.substr(s,160)+'…';
+      out.push({d:d,score:score,snip:snip});
+    });
+    return out.sort(function(a,b){return b.score-a.score;}).slice(0,10);
+  }
+  function hl(s,term){var h=esc(s);term.toLowerCase().split(/\s+/).filter(function(w){return w.length>1;}).forEach(function(w){h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');});return h;}
+  function render2(){
+    var term=q.value.trim(); sel=-1;
+    if(!term){res.hidden=true;res.innerHTML='';return;}
+    var r=search(term);
+    res.innerHTML=r.length?r.map(function(x){return '<a href="#'+x.d.id+'"><span class="rt">'+esc(x.d.title)+'</span><span class="rs">'+hl(x.snip,term)+'</span></a>';}).join(''):'<a href="#faq"><span class="rt">No matches</span><span class="rs">Try fewer words, or browse the FAQ.</span></a>';
+    res.hidden=false;
+  }
+  q.addEventListener('input',render2);
+  q.addEventListener('keydown',function(e){
+    var items=res.querySelectorAll('a'); if(res.hidden||!items.length) return;
+    if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(items.length-1,sel+1);}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);}
+    else if(e.key==='Enter'){e.preventDefault();(items[sel<0?0:sel]).click();return;}
+    else if(e.key==='Escape'){res.hidden=true;return;}
+    items.forEach(function(a,i){a.classList.toggle('sel',i===sel);});
+  });
+  res.addEventListener('click',function(e){var a=e.target.closest('a');if(a){res.hidden=true;var term=q.value.trim();q.value='';if(a.getAttribute('href')==='#quests'&&term){el('ql-q').value=term;render();}}});
+  document.addEventListener('click',function(e){if(!e.target.closest('.search')) res.hidden=true;});
+})();
+</script>
+
+</body>
+</html>
